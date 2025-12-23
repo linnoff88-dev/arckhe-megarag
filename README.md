@@ -840,7 +840,7 @@ This prints your current directory. You should see something like:
 "Cloning" means downloading a copy of the code from GitHub.
 
 ```bash
-git clone https://github.com/promptadvisers/megarag.git
+git clone https://github.com/inematds/MegaRAG.git
 ```
 
 **What you should see:**
@@ -2353,7 +2353,7 @@ If none of these solutions work:
    - Dashboard → Logs → Postgres Logs
 
 3. **Open an issue on GitHub:**
-   - Go to [github.com/promptadvisers/megarag/issues](https://github.com/promptadvisers/megarag/issues)
+   - Go to [github.com/inematds/MegaRAG/issues](https://github.com/inematds/MegaRAG/issues)
    - Include: error message, steps to reproduce, your environment
 
 ---
@@ -2401,7 +2401,7 @@ Vercel is the company that makes Next.js, so deployment is seamless.
 
 Or use this button:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/promptadvisers/megarag)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/inematds/MegaRAG)
 
 ---
 
@@ -2493,8 +2493,8 @@ MIT License - Use this code however you want!
 
 <div align="center">
 
-**Need Help?** Open an issue on [GitHub](https://github.com/promptadvisers/megarag/issues)
+**Need Help?** Open an issue on [GitHub](https://github.com/inematds/MegaRAG/issues)
 
-Made with ❤️ by [Prompt Advisers](https://github.com/promptadvisers)
+Made with ❤️ by [INEMAT](https://github.com/inematds)
 
 </div>
