@@ -1,64 +1,64 @@
-# MegaRAG API Documentation
+# Documentação da API MegaRAG
 
-Complete API reference for integrating MegaRAG with your admin panel or external applications.
+Referência completa da API para integrar o MegaRAG com seu painel de administração ou aplicações externas.
 
-**Base URL:** `https://your-domain.com` (or `http://localhost:3000` for local development)
-
----
-
-## Table of Contents
-
-1. [Authentication](#authentication)
-2. [Public Endpoints](#public-endpoints)
-3. [Admin API](#admin-api)
-4. [V1 API (API Key Auth)](#v1-api-api-key-auth)
-5. [Response Format](#response-format)
-6. [Error Codes](#error-codes)
-7. [Rate Limits](#rate-limits)
-8. [Code Examples](#code-examples)
+**URL Base:** `https://seu-dominio.com` (ou `http://localhost:3000` para desenvolvimento local)
 
 ---
 
-## Authentication
+## Índice
 
-MegaRAG uses two authentication methods:
+1. [Autenticação](#autenticação)
+2. [Endpoints Públicos](#endpoints-públicos)
+3. [API Admin](#api-admin)
+4. [API V1 (Autenticação por API Key)](#api-v1-autenticação-por-api-key)
+5. [Formato de Resposta](#formato-de-resposta)
+6. [Códigos de Erro](#códigos-de-erro)
+7. [Limites de Taxa](#limites-de-taxa)
+8. [Exemplos de Código](#exemplos-de-código)
 
-### 1. Admin Session (Cookie-based)
-For admin panel access. Login creates a secure HTTP-only cookie.
+---
+
+## Autenticação
+
+O MegaRAG usa dois métodos de autenticação:
+
+### 1. Sessão Admin (baseada em Cookie)
+Para acesso ao painel de administração. O login cria um cookie seguro HTTP-only.
 
 ```bash
 # Login
-curl -X POST https://your-domain.com/api/admin/login \
+curl -X POST https://seu-dominio.com/api/admin/login \
   -H "Content-Type: application/json" \
-  -d '{"email": "admin@example.com", "password": "your-password"}' \
+  -d '{"email": "admin@exemplo.com", "password": "sua-senha"}' \
   -c cookies.txt
 
-# Use session for subsequent requests
-curl https://your-domain.com/api/admin/organizations \
+# Usar sessão para requisições subsequentes
+curl https://seu-dominio.com/api/admin/organizations \
   -b cookies.txt
 ```
 
 ### 2. API Key (Bearer Token)
-For programmatic access to the V1 API.
+Para acesso programático à API V1.
 
 ```bash
-curl https://your-domain.com/api/v1/documents \
+curl https://seu-dominio.com/api/v1/documents \
   -H "Authorization: Bearer mr_live_xxxxxxxxxxxxxxxxxxxx"
 ```
 
 ---
 
-## Public Endpoints
+## Endpoints Públicos
 
-### Health Check
+### Verificação de Saúde
 
-Check system status and service health.
+Verifica o status do sistema e a saúde dos serviços.
 
 ```http
 GET /api/health
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "status": "healthy",
@@ -74,18 +74,18 @@ GET /api/health
 }
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl https://your-domain.com/api/health
+curl https://seu-dominio.com/api/health
 ```
 
 ---
 
-## Admin API
+## API Admin
 
-All admin endpoints require session authentication (cookie-based).
+Todos os endpoints admin requerem autenticação de sessão (baseada em cookie).
 
-### Authentication
+### Autenticação
 
 #### Login
 
@@ -93,20 +93,20 @@ All admin endpoints require session authentication (cookie-based).
 POST /api/admin/login
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
-  "email": "admin@example.com",
-  "password": "your-password"
+  "email": "admin@exemplo.com",
+  "password": "sua-senha"
 }
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
   "data": {
-    "message": "Login successful",
+    "message": "Login realizado com sucesso",
     "user": {
       "id": "uuid",
       "org_id": "uuid",
@@ -116,11 +116,11 @@ POST /api/admin/login
 }
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl -X POST https://your-domain.com/api/admin/login \
+curl -X POST https://seu-dominio.com/api/admin/login \
   -H "Content-Type: application/json" \
-  -d '{"email": "admin@example.com", "password": "secret"}' \
+  -d '{"email": "admin@exemplo.com", "password": "segredo"}' \
   -c cookies.txt
 ```
 
@@ -130,18 +130,18 @@ curl -X POST https://your-domain.com/api/admin/login \
 POST /api/admin/logout
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl -X POST https://your-domain.com/api/admin/logout -b cookies.txt
+curl -X POST https://seu-dominio.com/api/admin/logout -b cookies.txt
 ```
 
-#### Check Session
+#### Verificar Sessão
 
 ```http
 GET /api/admin/session
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -149,10 +149,10 @@ GET /api/admin/session
     "authenticated": true,
     "user": {
       "id": "uuid",
-      "email": "admin@example.com",
+      "email": "admin@exemplo.com",
       "role": "owner",
       "org_id": "uuid",
-      "org_name": "My Organization"
+      "org_name": "Minha Organização"
     }
   }
 }
@@ -160,23 +160,23 @@ GET /api/admin/session
 
 ---
 
-### Organization Management
+### Gerenciamento de Organização
 
-#### Get Organization
+#### Obter Organização
 
 ```http
 GET /api/admin/organizations
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
   "data": {
     "organizations": [{
       "id": "uuid",
-      "name": "My Organization",
-      "slug": "my-org",
+      "name": "Minha Organização",
+      "slug": "minha-org",
       "has_gemini_key": true,
       "settings": {},
       "created_at": "2025-12-20T10:00:00Z"
@@ -185,34 +185,34 @@ GET /api/admin/organizations
 }
 ```
 
-#### Create Organization
+#### Criar Organização
 
 ```http
 POST /api/admin/organizations
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
-  "name": "New Organization",
-  "slug": "new-org",
-  "admin_email": "admin@neworg.com",
-  "admin_password": "secure-password",
-  "gemini_api_key": "optional-gemini-key"
+  "name": "Nova Organização",
+  "slug": "nova-org",
+  "admin_email": "admin@novaorg.com",
+  "admin_password": "senha-segura",
+  "gemini_api_key": "chave-gemini-opcional"
 }
 ```
 
-#### Update Organization
+#### Atualizar Organização
 
 ```http
 PATCH /api/admin/organizations/{orgId}
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
-  "name": "Updated Name",
-  "gemini_api_key": "new-api-key",
+  "name": "Nome Atualizado",
+  "gemini_api_key": "nova-chave-api",
   "settings": {
     "max_file_size_mb": 200
   }
@@ -221,13 +221,13 @@ PATCH /api/admin/organizations/{orgId}
 
 ---
 
-### Dashboard Statistics
+### Estatísticas do Dashboard
 
 ```http
 GET /api/admin/organizations/{orgId}/stats
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -253,7 +253,7 @@ GET /api/admin/organizations/{orgId}/stats
     "recent_documents": [
       {
         "id": "uuid",
-        "file_name": "report.pdf",
+        "file_name": "relatorio.pdf",
         "file_type": "application/pdf",
         "status": "completed",
         "created_at": "2025-12-21T00:30:00Z"
@@ -268,53 +268,53 @@ GET /api/admin/organizations/{orgId}/stats
 }
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl https://your-domain.com/api/admin/organizations/{orgId}/stats \
+curl https://seu-dominio.com/api/admin/organizations/{orgId}/stats \
   -b cookies.txt
 ```
 
 ---
 
-### Usage Statistics
+### Estatísticas de Uso
 
 ```http
 GET /api/admin/organizations/{orgId}/usage
 ```
 
-**Query Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| period | string | month | `month`, `week`, or `custom` |
-| start_date | string | - | ISO date for custom period |
-| end_date | string | - | ISO date for custom period |
+**Parâmetros de Query:**
+| Parâmetro | Tipo | Padrão | Descrição |
+|-----------|------|--------|-----------|
+| period | string | month | `month`, `week`, ou `custom` |
+| start_date | string | - | Data ISO para período personalizado |
+| end_date | string | - | Data ISO para período personalizado |
 
-**cURL Examples:**
+**Exemplos cURL:**
 ```bash
-# Current month usage
-curl "https://your-domain.com/api/admin/organizations/{orgId}/usage" \
+# Uso do mês atual
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/usage" \
   -b cookies.txt
 
-# Last 7 days
-curl "https://your-domain.com/api/admin/organizations/{orgId}/usage?period=week" \
+# Últimos 7 dias
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/usage?period=week" \
   -b cookies.txt
 
-# Custom date range
-curl "https://your-domain.com/api/admin/organizations/{orgId}/usage?period=custom&start_date=2025-12-01&end_date=2025-12-21" \
+# Período personalizado
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/usage?period=custom&start_date=2025-12-01&end_date=2025-12-21" \
   -b cookies.txt
 ```
 
 ---
 
-### API Key Management
+### Gerenciamento de API Keys
 
-#### List API Keys
+#### Listar API Keys
 
 ```http
 GET /api/admin/organizations/{orgId}/api-keys
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -323,7 +323,7 @@ GET /api/admin/organizations/{orgId}/api-keys
       {
         "id": "uuid",
         "key_prefix": "mr_live_abc",
-        "name": "Production API Key",
+        "name": "API Key de Produção",
         "scopes": ["read", "write"],
         "last_used_at": "2025-12-21T00:45:00Z",
         "expires_at": null,
@@ -335,22 +335,22 @@ GET /api/admin/organizations/{orgId}/api-keys
 }
 ```
 
-#### Create API Key
+#### Criar API Key
 
 ```http
 POST /api/admin/organizations/{orgId}/api-keys
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
-  "name": "New API Key",
+  "name": "Nova API Key",
   "scopes": ["read", "write"],
   "expires_in_days": 90
 }
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -359,24 +359,24 @@ POST /api/admin/organizations/{orgId}/api-keys
       "id": "uuid",
       "key": "mr_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
       "key_prefix": "mr_live_xxx",
-      "name": "New API Key",
+      "name": "Nova API Key",
       "scopes": ["read", "write"],
       "expires_at": "2025-03-21T00:00:00Z"
     },
-    "message": "API key created. Store this key securely - it will not be shown again."
+    "message": "API key criada. Armazene esta chave com segurança - ela não será mostrada novamente."
   }
 }
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl -X POST https://your-domain.com/api/admin/organizations/{orgId}/api-keys \
+curl -X POST https://seu-dominio.com/api/admin/organizations/{orgId}/api-keys \
   -H "Content-Type: application/json" \
-  -d '{"name": "My API Key", "scopes": ["read", "write"]}' \
+  -d '{"name": "Minha API Key", "scopes": ["read", "write"]}' \
   -b cookies.txt
 ```
 
-#### Delete API Key
+#### Deletar API Key
 
 ```http
 DELETE /api/admin/organizations/{orgId}/api-keys/{keyId}
@@ -384,23 +384,23 @@ DELETE /api/admin/organizations/{orgId}/api-keys/{keyId}
 
 ---
 
-### Entity Management
+### Gerenciamento de Entidades
 
-#### List Entities
+#### Listar Entidades
 
 ```http
 GET /api/admin/organizations/{orgId}/entities
 ```
 
-**Query Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| page | number | 1 | Page number |
-| limit | number | 50 | Items per page (max 100) |
-| type | string | - | Filter by entity type |
-| search | string | - | Search by name |
+**Parâmetros de Query:**
+| Parâmetro | Tipo | Padrão | Descrição |
+|-----------|------|--------|-----------|
+| page | number | 1 | Número da página |
+| limit | number | 50 | Itens por página (máx 100) |
+| type | string | - | Filtrar por tipo de entidade |
+| search | string | - | Buscar por nome |
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -408,9 +408,9 @@ GET /api/admin/organizations/{orgId}/entities
     "entities": [
       {
         "id": "uuid",
-        "name": "John Smith",
+        "name": "João Silva",
         "entity_type": "PERSON",
-        "description": "CEO of Acme Corp",
+        "description": "CEO da Acme Corp",
         "embedding": null,
         "source_chunk_ids": ["chunk-1", "chunk-2"],
         "workspace": "org-id",
@@ -428,28 +428,28 @@ GET /api/admin/organizations/{orgId}/entities
 }
 ```
 
-**cURL Examples:**
+**Exemplos cURL:**
 ```bash
-# List all entities
-curl "https://your-domain.com/api/admin/organizations/{orgId}/entities" \
+# Listar todas as entidades
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/entities" \
   -b cookies.txt
 
-# Filter by type
-curl "https://your-domain.com/api/admin/organizations/{orgId}/entities?type=PERSON" \
+# Filtrar por tipo
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/entities?type=PERSON" \
   -b cookies.txt
 
-# Search by name
-curl "https://your-domain.com/api/admin/organizations/{orgId}/entities?search=John" \
+# Buscar por nome
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/entities?search=João" \
   -b cookies.txt
 ```
 
-#### Bulk Delete Entities
+#### Deletar Entidades em Massa
 
 ```http
 DELETE /api/admin/organizations/{orgId}/entities
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
   "entity_ids": ["uuid-1", "uuid-2", "uuid-3"]
@@ -458,23 +458,23 @@ DELETE /api/admin/organizations/{orgId}/entities
 
 ---
 
-### Relation Management
+### Gerenciamento de Relações
 
-#### List Relations
+#### Listar Relações
 
 ```http
 GET /api/admin/organizations/{orgId}/relations
 ```
 
-**Query Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| page | number | 1 | Page number |
-| limit | number | 50 | Items per page (max 100) |
-| type | string | - | Filter by relation type |
-| search | string | - | Search source/target/description |
+**Parâmetros de Query:**
+| Parâmetro | Tipo | Padrão | Descrição |
+|-----------|------|--------|-----------|
+| page | number | 1 | Número da página |
+| limit | number | 50 | Itens por página (máx 100) |
+| type | string | - | Filtrar por tipo de relação |
+| search | string | - | Buscar origem/destino/descrição |
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -482,16 +482,16 @@ GET /api/admin/organizations/{orgId}/relations
     "relations": [
       {
         "id": "uuid",
-        "source_entity": "John Smith",
+        "source_entity": "João Silva",
         "target_entity": "Acme Corp",
-        "relation_type": "WORKS_AT",
-        "description": "John Smith is the CEO of Acme Corp",
+        "relation_type": "TRABALHA_EM",
+        "description": "João Silva é o CEO da Acme Corp",
         "source_chunk_ids": ["chunk-1"],
         "workspace": "org-id",
         "created_at": "2025-12-20T15:00:00Z"
       }
     ],
-    "available_types": ["WORKS_AT", "LOCATED_IN", "PART_OF", "RELATED_TO"],
+    "available_types": ["TRABALHA_EM", "LOCALIZADO_EM", "PARTE_DE", "RELACIONADO_A"],
     "pagination": {
       "page": 1,
       "limit": 50,
@@ -502,13 +502,13 @@ GET /api/admin/organizations/{orgId}/relations
 }
 ```
 
-#### Bulk Delete Relations
+#### Deletar Relações em Massa
 
 ```http
 DELETE /api/admin/organizations/{orgId}/relations
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
   "relation_ids": ["uuid-1", "uuid-2"]
@@ -517,22 +517,22 @@ DELETE /api/admin/organizations/{orgId}/relations
 
 ---
 
-### Knowledge Graph
+### Grafo de Conhecimento
 
-Get graph visualization data (nodes and edges).
+Obtém dados de visualização do grafo (nós e arestas).
 
 ```http
 GET /api/admin/organizations/{orgId}/knowledge-graph
 ```
 
-**Query Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| limit | number | 100 | Max nodes to return (max 500) |
-| entity_type | string | - | Filter by entity type |
-| center | string | - | Entity ID to center graph around |
+**Parâmetros de Query:**
+| Parâmetro | Tipo | Padrão | Descrição |
+|-----------|------|--------|-----------|
+| limit | number | 100 | Máx de nós a retornar (máx 500) |
+| entity_type | string | - | Filtrar por tipo de entidade |
+| center | string | - | ID da entidade para centralizar o grafo |
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -540,7 +540,7 @@ GET /api/admin/organizations/{orgId}/knowledge-graph
     "nodes": [
       {
         "id": "uuid-1",
-        "name": "John Smith",
+        "name": "João Silva",
         "type": "PERSON",
         "description": "CEO"
       },
@@ -548,7 +548,7 @@ GET /api/admin/organizations/{orgId}/knowledge-graph
         "id": "uuid-2",
         "name": "Acme Corp",
         "type": "ORGANIZATION",
-        "description": "Technology company"
+        "description": "Empresa de tecnologia"
       }
     ],
     "edges": [
@@ -556,8 +556,8 @@ GET /api/admin/organizations/{orgId}/knowledge-graph
         "id": "rel-uuid",
         "source": "uuid-1",
         "target": "uuid-2",
-        "type": "WORKS_AT",
-        "description": "CEO of"
+        "type": "TRABALHA_EM",
+        "description": "CEO de"
       }
     ],
     "available_entity_types": ["PERSON", "ORGANIZATION", "LOCATION"],
@@ -570,30 +570,30 @@ GET /api/admin/organizations/{orgId}/knowledge-graph
 }
 ```
 
-**cURL Examples:**
+**Exemplos cURL:**
 ```bash
-# Full graph (limited)
-curl "https://your-domain.com/api/admin/organizations/{orgId}/knowledge-graph" \
+# Grafo completo (limitado)
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/knowledge-graph" \
   -b cookies.txt
 
-# Center on specific entity
-curl "https://your-domain.com/api/admin/organizations/{orgId}/knowledge-graph?center=entity-uuid" \
+# Centralizar em entidade específica
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/knowledge-graph?center=entity-uuid" \
   -b cookies.txt
 
-# Filter by entity type
-curl "https://your-domain.com/api/admin/organizations/{orgId}/knowledge-graph?entity_type=PERSON&limit=50" \
+# Filtrar por tipo de entidade
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/knowledge-graph?entity_type=PERSON&limit=50" \
   -b cookies.txt
 ```
 
 ---
 
-## V1 API (API Key Auth)
+## API V1 (Autenticação por API Key)
 
-Production API endpoints for programmatic access. All endpoints require API key authentication.
+Endpoints de API de produção para acesso programático. Todos os endpoints requerem autenticação por API key.
 
-### Documents
+### Documentos
 
-#### Upload Document
+#### Upload de Documento
 
 ```http
 POST /api/v1/documents
@@ -601,31 +601,31 @@ Content-Type: multipart/form-data
 Authorization: Bearer {api_key}
 ```
 
-**Form Data:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| file | File | Yes | Document file to upload |
+**Dados do Form:**
+| Campo | Tipo | Obrigatório | Descrição |
+|-------|------|-------------|-----------|
+| file | File | Sim | Arquivo do documento para upload |
 
-**Supported File Types:**
-- Documents: PDF, DOCX, PPTX, XLSX
-- Text: TXT, MD
-- Images: JPG, PNG, GIF, WebP
-- Video: MP4, WebM, MOV
-- Audio: MP3, WAV, OGG, FLAC, M4A, AAC
+**Tipos de Arquivo Suportados:**
+- Documentos: PDF, DOCX, PPTX, XLSX
+- Texto: TXT, MD
+- Imagens: JPG, PNG, GIF, WebP
+- Vídeo: MP4, WebM, MOV
+- Áudio: MP3, WAV, OGG, FLAC, M4A, AAC
 
-**Max File Size:** 100MB (configurable)
+**Tamanho Máximo do Arquivo:** 100MB (configurável)
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
   "data": {
     "document_id": "uuid",
-    "file_name": "report.pdf",
+    "file_name": "relatorio.pdf",
     "file_type": "application/pdf",
     "file_size": 1048576,
     "status": "pending",
-    "message": "Document uploaded and processing started"
+    "message": "Documento enviado e processamento iniciado"
   },
   "meta": {
     "request_id": "uuid"
@@ -633,28 +633,28 @@ Authorization: Bearer {api_key}
 }
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl -X POST https://your-domain.com/api/v1/documents \
+curl -X POST https://seu-dominio.com/api/v1/documents \
   -H "Authorization: Bearer mr_live_xxxx" \
-  -F "file=@/path/to/document.pdf"
+  -F "file=@/caminho/para/documento.pdf"
 ```
 
-#### List Documents
+#### Listar Documentos
 
 ```http
 GET /api/v1/documents
 Authorization: Bearer {api_key}
 ```
 
-**Query Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| page | number | 1 | Page number |
-| limit | number | 50 | Items per page (max 100) |
-| status | string | - | Filter by status |
+**Parâmetros de Query:**
+| Parâmetro | Tipo | Padrão | Descrição |
+|-----------|------|--------|-----------|
+| page | number | 1 | Número da página |
+| limit | number | 50 | Itens por página (máx 100) |
+| status | string | - | Filtrar por status |
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -662,7 +662,7 @@ Authorization: Bearer {api_key}
     "documents": [
       {
         "id": "uuid",
-        "file_name": "report.pdf",
+        "file_name": "relatorio.pdf",
         "file_type": "application/pdf",
         "file_size": 1048576,
         "status": "completed",
@@ -681,27 +681,27 @@ Authorization: Bearer {api_key}
 }
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl "https://your-domain.com/api/v1/documents?status=completed" \
+curl "https://seu-dominio.com/api/v1/documents?status=completed" \
   -H "Authorization: Bearer mr_live_xxxx"
 ```
 
-#### Get Document
+#### Obter Documento
 
 ```http
 GET /api/v1/documents/{id}
 Authorization: Bearer {api_key}
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
   "data": {
     "document": {
       "id": "uuid",
-      "file_name": "report.pdf",
+      "file_name": "relatorio.pdf",
       "file_type": "application/pdf",
       "file_size": 1048576,
       "status": "completed",
@@ -716,14 +716,14 @@ Authorization: Bearer {api_key}
 }
 ```
 
-#### Delete Document
+#### Deletar Documento
 
 ```http
 DELETE /api/v1/documents/{id}
 Authorization: Bearer {api_key}
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -736,9 +736,9 @@ Authorization: Bearer {api_key}
 
 ---
 
-### RAG Query
+### Query RAG
 
-Execute a RAG query against your document collection.
+Executa uma query RAG contra sua coleção de documentos.
 
 ```http
 POST /api/v1/query
@@ -746,47 +746,47 @@ Authorization: Bearer {api_key}
 Content-Type: application/json
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
-  "query": "What are the main revenue drivers mentioned in the reports?",
+  "query": "Quais são os principais geradores de receita mencionados nos relatórios?",
   "mode": "mix",
   "top_k": 10,
-  "system_prompt": "You are a financial analyst assistant.",
+  "system_prompt": "Você é um assistente de análise financeira.",
   "model": "gemini-2.5-flash"
 }
 ```
 
-**Parameters:**
-| Field | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| query | string | Yes | - | The question to answer |
-| mode | string | No | mix | Query mode (see below) |
-| top_k | number | No | 10 | Number of results (1-50) |
-| system_prompt | string | No | - | Custom system prompt |
-| model | string | No | gemini-2.5-flash | LLM model to use |
+**Parâmetros:**
+| Campo | Tipo | Obrigatório | Padrão | Descrição |
+|-------|------|-------------|--------|-----------|
+| query | string | Sim | - | A pergunta a ser respondida |
+| mode | string | Não | mix | Modo de query (veja abaixo) |
+| top_k | number | Não | 10 | Número de resultados (1-50) |
+| system_prompt | string | Não | - | Prompt de sistema personalizado |
+| model | string | Não | gemini-2.5-flash | Modelo LLM a usar |
 
-**Query Modes:**
-| Mode | Description |
-|------|-------------|
-| naive | Vector search on chunks only |
-| local | Search entities, get related chunks |
-| global | Search relations, traverse knowledge graph |
-| hybrid | Combine local + global |
-| mix | Full hybrid (chunks + entities + relations) - **recommended** |
+**Modos de Query:**
+| Modo | Descrição |
+|------|-----------|
+| naive | Busca vetorial apenas em chunks |
+| local | Busca entidades, obtém chunks relacionados |
+| global | Busca relações, percorre grafo de conhecimento |
+| hybrid | Combina local + global |
+| mix | Híbrido completo (chunks + entidades + relações) - **recomendado** |
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
   "data": {
-    "response": "Based on the documents, the main revenue drivers are...",
+    "response": "Com base nos documentos, os principais geradores de receita são...",
     "sources": [
       {
         "document_id": "uuid",
-        "document_name": "Q4 Report.pdf",
+        "document_name": "Relatório Q4.pdf",
         "chunk_id": "chunk-uuid",
-        "content": "Revenue increased 25% driven by...",
+        "content": "A receita aumentou 25% impulsionada por...",
         "score": 0.92
       }
     ],
@@ -809,13 +809,13 @@ Content-Type: application/json
 }
 ```
 
-**cURL Example:**
+**Exemplo cURL:**
 ```bash
-curl -X POST https://your-domain.com/api/v1/query \
+curl -X POST https://seu-dominio.com/api/v1/query \
   -H "Authorization: Bearer mr_live_xxxx" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "What are the key findings?",
+    "query": "Quais são as principais descobertas?",
     "mode": "mix",
     "top_k": 5
   }'
@@ -823,9 +823,9 @@ curl -X POST https://your-domain.com/api/v1/query \
 
 ---
 
-### Chat Sessions
+### Sessões de Chat
 
-#### Create Chat Session
+#### Criar Sessão de Chat
 
 ```http
 POST /api/v1/chat
@@ -833,56 +833,56 @@ Authorization: Bearer {api_key}
 Content-Type: application/json
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
-  "title": "Financial Analysis Chat",
-  "system_prompt": "You are a helpful financial analyst.",
+  "title": "Chat de Análise Financeira",
+  "system_prompt": "Você é um analista financeiro prestativo.",
   "model": "gemini-2.5-flash"
 }
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
   "data": {
     "session_id": "uuid",
-    "title": "Financial Analysis Chat",
-    "system_prompt": "You are a helpful financial analyst.",
+    "title": "Chat de Análise Financeira",
+    "system_prompt": "Você é um analista financeiro prestativo.",
     "model": "gemini-2.5-flash"
   }
 }
 ```
 
-#### List Chat Sessions
+#### Listar Sessões de Chat
 
 ```http
 GET /api/v1/chat
 Authorization: Bearer {api_key}
 ```
 
-**Query Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| page | number | 1 | Page number |
-| limit | number | 20 | Items per page (max 50) |
+**Parâmetros de Query:**
+| Parâmetro | Tipo | Padrão | Descrição |
+|-----------|------|--------|-----------|
+| page | number | 1 | Número da página |
+| limit | number | 20 | Itens por página (máx 50) |
 
-#### Get Chat Session
+#### Obter Sessão de Chat
 
 ```http
 GET /api/v1/chat/{sessionId}
 Authorization: Bearer {api_key}
 ```
 
-#### Delete Chat Session
+#### Deletar Sessão de Chat
 
 ```http
 DELETE /api/v1/chat/{sessionId}
 Authorization: Bearer {api_key}
 ```
 
-#### Send Message
+#### Enviar Mensagem
 
 ```http
 POST /api/v1/chat/{sessionId}/messages
@@ -890,16 +890,16 @@ Authorization: Bearer {api_key}
 Content-Type: application/json
 ```
 
-**Request Body:**
+**Corpo da Requisição:**
 ```json
 {
-  "message": "Summarize the Q4 financial performance",
+  "message": "Resuma o desempenho financeiro do Q4",
   "mode": "mix",
   "top_k": 10
 }
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -907,12 +907,12 @@ Content-Type: application/json
     "user_message": {
       "id": "uuid",
       "role": "user",
-      "content": "Summarize the Q4 financial performance"
+      "content": "Resuma o desempenho financeiro do Q4"
     },
     "assistant_message": {
       "id": "uuid",
       "role": "assistant",
-      "content": "Based on the documents, Q4 showed...",
+      "content": "Com base nos documentos, o Q4 mostrou...",
       "sources": [...],
       "entities": [...]
     }
@@ -920,7 +920,7 @@ Content-Type: application/json
 }
 ```
 
-#### Get Messages
+#### Obter Mensagens
 
 ```http
 GET /api/v1/chat/{sessionId}/messages
@@ -929,11 +929,11 @@ Authorization: Bearer {api_key}
 
 ---
 
-## Response Format
+## Formato de Resposta
 
-All API responses follow a consistent format:
+Todas as respostas da API seguem um formato consistente:
 
-### Success Response
+### Resposta de Sucesso
 ```json
 {
   "success": true,
@@ -945,13 +945,13 @@ All API responses follow a consistent format:
 }
 ```
 
-### Error Response
+### Resposta de Erro
 ```json
 {
   "success": false,
   "error": {
-    "code": "ERROR_CODE",
-    "message": "Human readable message",
+    "code": "CODIGO_ERRO",
+    "message": "Mensagem legível por humanos",
     "details": { ... }
   },
   "meta": {
@@ -962,31 +962,31 @@ All API responses follow a consistent format:
 
 ---
 
-## Error Codes
+## Códigos de Erro
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| INVALID_REQUEST | 400 | Invalid request parameters |
-| UNAUTHORIZED | 401 | Missing or invalid authentication |
-| FORBIDDEN | 403 | Insufficient permissions |
-| NOT_FOUND | 404 | Resource not found |
-| RATE_LIMIT_EXCEEDED | 429 | Too many requests |
-| GEMINI_KEY_MISSING | 400 | Organization Gemini key not configured |
-| SERVER_ERROR | 500 | Internal server error |
+| Código | Status HTTP | Descrição |
+|--------|-------------|-----------|
+| INVALID_REQUEST | 400 | Parâmetros de requisição inválidos |
+| UNAUTHORIZED | 401 | Autenticação ausente ou inválida |
+| FORBIDDEN | 403 | Permissões insuficientes |
+| NOT_FOUND | 404 | Recurso não encontrado |
+| RATE_LIMIT_EXCEEDED | 429 | Muitas requisições |
+| GEMINI_KEY_MISSING | 400 | Chave Gemini da organização não configurada |
+| SERVER_ERROR | 500 | Erro interno do servidor |
 
 ---
 
-## Rate Limits
+## Limites de Taxa
 
-Rate limits are applied per organization:
+Limites de taxa são aplicados por organização:
 
-| Tier | API Requests/min | Uploads/hour | Query Requests/min |
-|------|------------------|--------------|-------------------|
+| Tier | Requisições API/min | Uploads/hora | Requisições Query/min |
+|------|---------------------|--------------|----------------------|
 | Free | 60 | 10 | 20 |
 | Pro | 300 | 100 | 100 |
-| Enterprise | Unlimited | Unlimited | Unlimited |
+| Enterprise | Ilimitado | Ilimitado | Ilimitado |
 
-Rate limit headers are included in responses:
+Headers de limite de taxa são incluídos nas respostas:
 ```
 X-RateLimit-Limit: 60
 X-RateLimit-Remaining: 45
@@ -995,15 +995,15 @@ X-RateLimit-Reset: 1703145600
 
 ---
 
-## Code Examples
+## Exemplos de Código
 
 ### JavaScript/TypeScript
 
 ```typescript
 const MEGARAG_API_KEY = 'mr_live_xxxxxxxxxxxx';
-const BASE_URL = 'https://your-domain.com';
+const BASE_URL = 'https://seu-dominio.com';
 
-// Upload a document
+// Upload de documento
 async function uploadDocument(file: File) {
   const formData = new FormData();
   formData.append('file', file);
@@ -1019,7 +1019,7 @@ async function uploadDocument(file: File) {
   return response.json();
 }
 
-// Query documents
+// Query em documentos
 async function query(question: string, mode = 'mix') {
   const response = await fetch(`${BASE_URL}/api/v1/query`, {
     method: 'POST',
@@ -1037,8 +1037,8 @@ async function query(question: string, mode = 'mix') {
   return response.json();
 }
 
-// Usage
-const result = await query('What are the main topics in my documents?');
+// Uso
+const result = await query('Quais são os principais tópicos nos meus documentos?');
 console.log(result.data.response);
 ```
 
@@ -1048,13 +1048,13 @@ console.log(result.data.response);
 import requests
 
 MEGARAG_API_KEY = 'mr_live_xxxxxxxxxxxx'
-BASE_URL = 'https://your-domain.com'
+BASE_URL = 'https://seu-dominio.com'
 
 headers = {
     'Authorization': f'Bearer {MEGARAG_API_KEY}',
 }
 
-# Upload a document
+# Upload de documento
 def upload_document(file_path: str):
     with open(file_path, 'rb') as f:
         files = {'file': f}
@@ -1065,7 +1065,7 @@ def upload_document(file_path: str):
         )
     return response.json()
 
-# Query documents
+# Query em documentos
 def query(question: str, mode: str = 'mix'):
     response = requests.post(
         f'{BASE_URL}/api/v1/query',
@@ -1078,24 +1078,24 @@ def query(question: str, mode: str = 'mix'):
     )
     return response.json()
 
-# Usage
-result = query('What are the main topics in my documents?')
+# Uso
+result = query('Quais são os principais tópicos nos meus documentos?')
 print(result['data']['response'])
 ```
 
-### cURL Quick Reference
+### Referência Rápida cURL
 
 ```bash
-# Set your API key
+# Definir sua API key
 export MEGARAG_API_KEY="mr_live_xxxxxxxxxxxx"
-export MEGARAG_URL="https://your-domain.com"
+export MEGARAG_URL="https://seu-dominio.com"
 
-# Upload document
+# Upload de documento
 curl -X POST "$MEGARAG_URL/api/v1/documents" \
   -H "Authorization: Bearer $MEGARAG_API_KEY" \
-  -F "file=@document.pdf"
+  -F "file=@documento.pdf"
 
-# List documents
+# Listar documentos
 curl "$MEGARAG_URL/api/v1/documents" \
   -H "Authorization: Bearer $MEGARAG_API_KEY"
 
@@ -1103,56 +1103,56 @@ curl "$MEGARAG_URL/api/v1/documents" \
 curl -X POST "$MEGARAG_URL/api/v1/query" \
   -H "Authorization: Bearer $MEGARAG_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"query": "Summarize the documents", "mode": "mix"}'
+  -d '{"query": "Resuma os documentos", "mode": "mix"}'
 
-# Create chat session
+# Criar sessão de chat
 curl -X POST "$MEGARAG_URL/api/v1/chat" \
   -H "Authorization: Bearer $MEGARAG_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"title": "My Chat"}'
+  -d '{"title": "Meu Chat"}'
 
-# Send message
+# Enviar mensagem
 curl -X POST "$MEGARAG_URL/api/v1/chat/{session_id}/messages" \
   -H "Authorization: Bearer $MEGARAG_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"message": "Hello, what can you tell me about the documents?"}'
+  -d '{"message": "Olá, o que você pode me dizer sobre os documentos?"}'
 ```
 
 ---
 
-## Admin Panel Integration Guide
+## Guia de Integração do Painel Admin
 
-### Step 1: Create Organization & Get API Key
+### Passo 1: Criar Organização & Obter API Key
 
 ```bash
-# 1. Create organization (public endpoint)
-curl -X POST https://your-domain.com/api/admin/organizations \
+# 1. Criar organização (endpoint público)
+curl -X POST https://seu-dominio.com/api/admin/organizations \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "My Company",
-    "slug": "my-company",
-    "admin_email": "admin@mycompany.com",
-    "admin_password": "secure-password",
-    "gemini_api_key": "your-gemini-key"
+    "name": "Minha Empresa",
+    "slug": "minha-empresa",
+    "admin_email": "admin@minhaempresa.com",
+    "admin_password": "senha-segura",
+    "gemini_api_key": "sua-chave-gemini"
   }'
 
-# 2. Login to get session
-curl -X POST https://your-domain.com/api/admin/login \
+# 2. Login para obter sessão
+curl -X POST https://seu-dominio.com/api/admin/login \
   -H "Content-Type: application/json" \
-  -d '{"email": "admin@mycompany.com", "password": "secure-password"}' \
+  -d '{"email": "admin@minhaempresa.com", "password": "senha-segura"}' \
   -c cookies.txt
 
-# 3. Create API key for programmatic access
-curl -X POST "https://your-domain.com/api/admin/organizations/{orgId}/api-keys" \
+# 3. Criar API key para acesso programático
+curl -X POST "https://seu-dominio.com/api/admin/organizations/{orgId}/api-keys" \
   -H "Content-Type: application/json" \
-  -d '{"name": "Production Key", "scopes": ["read", "write"]}' \
+  -d '{"name": "Chave de Produção", "scopes": ["read", "write"]}' \
   -b cookies.txt
 ```
 
-### Step 2: Dashboard Data Fetching
+### Passo 2: Busca de Dados do Dashboard
 
 ```javascript
-// Fetch all dashboard data
+// Buscar todos os dados do dashboard
 async function fetchDashboard(orgId: string) {
   const [stats, usage, recentDocs] = await Promise.all([
     fetch(`/api/admin/organizations/${orgId}/stats`).then(r => r.json()),
@@ -1168,10 +1168,10 @@ async function fetchDashboard(orgId: string) {
 }
 ```
 
-### Step 3: Knowledge Graph Visualization
+### Passo 3: Visualização do Grafo de Conhecimento
 
 ```javascript
-// Fetch graph data for D3.js / vis.js / cytoscape
+// Buscar dados do grafo para D3.js / vis.js / cytoscape
 async function fetchKnowledgeGraph(orgId: string, options = {}) {
   const params = new URLSearchParams({
     limit: options.limit || 100,
@@ -1184,7 +1184,7 @@ async function fetchKnowledgeGraph(orgId: string, options = {}) {
   );
   const { data } = await response.json();
 
-  // Transform for visualization library
+  // Transformar para biblioteca de visualização
   return {
     nodes: data.nodes.map(n => ({
       id: n.id,
@@ -1204,20 +1204,20 @@ async function fetchKnowledgeGraph(orgId: string, options = {}) {
 
 ---
 
-## Webhooks (Coming Soon)
+## Webhooks (Em Breve)
 
-Configure webhooks to receive real-time notifications:
+Configure webhooks para receber notificações em tempo real:
 
-- `document.uploaded` - Document upload started
-- `document.processed` - Document processing completed
-- `document.failed` - Document processing failed
-- `query.completed` - Query completed
-- `usage.threshold` - Usage threshold reached
+- `document.uploaded` - Upload de documento iniciado
+- `document.processed` - Processamento de documento concluído
+- `document.failed` - Processamento de documento falhou
+- `query.completed` - Query concluída
+- `usage.threshold` - Limite de uso atingido
 
 ---
 
-## Support
+## Suporte
 
-- **Documentation:** https://your-domain.com/docs
-- **API Status:** https://your-domain.com/api/health
-- **Support Email:** support@your-domain.com
+- **Documentação:** https://seu-dominio.com/docs
+- **Status da API:** https://seu-dominio.com/api/health
+- **Email de Suporte:** suporte@seu-dominio.com

@@ -1,124 +1,124 @@
-# MegaRAG Architecture Guide
+# Guia de Arquitetura MegaRAG
 
-> A comprehensive Multi-Modal RAG (Retrieval-Augmented Generation) system built with Next.js, Supabase, and Google Gemini AI.
-
----
-
-## Table of Contents
-
-1. [System Overview](#system-overview)
-2. [High-Level Architecture](#high-level-architecture)
-3. [Development Phases](#development-phases)
-4. [Technology Stack](#technology-stack)
-5. [Data Flow](#data-flow)
-6. [Database Schema](#database-schema)
-7. [Processing Pipeline](#processing-pipeline)
-8. [RAG Query System](#rag-query-system)
-9. [Component Architecture](#component-architecture)
-10. [API Reference](#api-reference)
-11. [Deployment](#deployment)
+> Um sistema abrangente de RAG (Geração Aumentada por Recuperação) Multimodal construído com Next.js, Supabase e Google Gemini AI.
 
 ---
 
-## System Overview
+## Índice
+
+1. [Visão Geral do Sistema](#visão-geral-do-sistema)
+2. [Arquitetura de Alto Nível](#arquitetura-de-alto-nível)
+3. [Fases de Desenvolvimento](#fases-de-desenvolvimento)
+4. [Stack Tecnológica](#stack-tecnológica)
+5. [Fluxo de Dados](#fluxo-de-dados)
+6. [Schema do Banco de Dados](#schema-do-banco-de-dados)
+7. [Pipeline de Processamento](#pipeline-de-processamento)
+8. [Sistema de Query RAG](#sistema-de-query-rag)
+9. [Arquitetura de Componentes](#arquitetura-de-componentes)
+10. [Referência da API](#referência-da-api)
+11. [Deploy](#deploy)
+
+---
+
+## Visão Geral do Sistema
 
 ```
 ╔═══════════════════════════════════════════════════════════════════════════════╗
-║                              MEGARAG SYSTEM                                    ║
+║                              SISTEMA MEGARAG                                   ║
 ║                                                                                ║
 ║   ┌─────────────────────────────────────────────────────────────────────────┐ ║
-║   │                        Multi-Modal RAG Platform                          │ ║
+║   │                    Plataforma RAG Multi-Modal                           │ ║
 ║   │                                                                          │ ║
-║   │  • Upload ANY file type (PDF, DOCX, MP4, MP3, Images, etc.)             │ ║
-║   │  • Automatic content extraction and understanding                        │ ║
-║   │  • Knowledge Graph with entities and relationships                       │ ║
-║   │  • 5 Query Modes: naive, local, global, hybrid, mix                     │ ║
-║   │  • Chat interface with source citations                                  │ ║
+║   │  • Upload de QUALQUER tipo de arquivo (PDF, DOCX, MP4, MP3, Imagens)   │ ║
+║   │  • Extração e compreensão automática de conteúdo                        │ ║
+║   │  • Grafo de Conhecimento com entidades e relacionamentos                │ ║
+║   │  • 5 Modos de Query: naive, local, global, hybrid, mix                 │ ║
+║   │  • Interface de chat com citações de fonte                              │ ║
 ║   └─────────────────────────────────────────────────────────────────────────┘ ║
 ╚═══════════════════════════════════════════════════════════════════════════════╝
 ```
 
 ---
 
-## High-Level Architecture
+## Arquitetura de Alto Nível
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│                                   CLIENT LAYER                                    │
+│                               CAMADA DO CLIENTE                                   │
 │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐                   │
-│  │   Dashboard     │  │   Chat Page     │  │  Data Explorer  │                   │
-│  │   /dashboard    │  │ /dashboard/chat │  │ /dashboard/     │                   │
-│  │                 │  │                 │  │    explorer     │                   │
-│  │  • Upload UI    │  │  • Chat UI      │  │  • Entities     │                   │
-│  │  • Doc List     │  │  • Mode Select  │  │  • Relations    │                   │
-│  │  • Stats        │  │  • Sources      │  │  • Chunks       │                   │
+│  │    Dashboard    │  │   Página Chat   │  │ Explorador de   │                   │
+│  │   /dashboard    │  │ /dashboard/chat │  │     Dados       │                   │
+│  │                 │  │                 │  │ /dashboard/     │                   │
+│  │  • UI Upload    │  │  • UI Chat      │  │    explorer     │                   │
+│  │  • Lista Docs   │  │  • Seletor Modo │  │  • Entidades    │                   │
+│  │  • Estatísticas │  │  • Fontes       │  │  • Relações     │                   │
 │  └────────┬────────┘  └────────┬────────┘  └────────┬────────┘                   │
 │           │                    │                    │                            │
 └───────────┼────────────────────┼────────────────────┼────────────────────────────┘
             │                    │                    │
             ▼                    ▼                    ▼
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│                                   API LAYER                                       │
+│                                CAMADA DE API                                      │
 │                                                                                   │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐             │
 │  │ /api/upload │  │ /api/query  │  │ /api/chat   │  │/api/documents│             │
 │  │             │  │             │  │             │  │              │             │
 │  │  POST       │  │  POST       │  │  GET/POST   │  │  GET/DELETE  │             │
-│  │  Upload →   │  │  RAG Query  │  │  Sessions   │  │  CRUD Docs   │             │
-│  │  Process    │  │  → Response │  │  Messages   │  │  + Chunks    │             │
+│  │  Upload →   │  │  Query RAG  │  │  Sessões    │  │  CRUD Docs   │             │
+│  │  Processa   │  │  → Resposta │  │  Mensagens  │  │  + Chunks    │             │
 │  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────┬───────┘             │
 │         │                │                │                │                      │
 └─────────┼────────────────┼────────────────┼────────────────┼──────────────────────┘
           │                │                │                │
           ▼                ▼                ▼                ▼
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│                              PROCESSING LAYER                                     │
+│                           CAMADA DE PROCESSAMENTO                                 │
 │                                                                                   │
 │  ┌────────────────────────────────────────────────────────────────────────────┐  │
-│  │                         Processing Router                                   │  │
-│  │                      src/lib/processing/router.ts                          │  │
+│  │                        Roteador de Processamento                           │  │
+│  │                     src/lib/processing/router.ts                           │  │
 │  │                                                                             │  │
-│  │    File Type → Processor Mapping                                           │  │
+│  │    Tipo de Arquivo → Mapeamento de Processador                            │  │
 │  │    ┌─────────────────────────────────────────────────────────────────┐    │  │
 │  │    │  TXT/MD  → text-processor      │  PDF/DOCX  → document-processor │    │  │
-│  │    │  Images  → image-processor     │  MP4/WebM  → video-processor    │    │  │
+│  │    │  Imagens → image-processor     │  MP4/WebM  → video-processor    │    │  │
 │  │    │  MP3/WAV → audio-processor     │  PPTX/XLSX → document-processor │    │  │
 │  │    └─────────────────────────────────────────────────────────────────┘    │  │
 │  └────────────────────────────────────────────────────────────────────────────┘  │
 │                                       │                                          │
 │                                       ▼                                          │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────────────────────┐  │
-│  │   Chunking  │  │  Embedding  │  │         Entity Extraction               │  │
-│  │             │  │  Generator  │  │                                          │  │
-│  │ 800 tokens  │→│ text-embed  │→│  Gemini → Entities + Relations           │  │
-│  │ 100 overlap │  │   ing-004   │  │  → Dedup → Embeddings → Store           │  │
+│  │   Chunking  │  │  Embedding  │  │         Extração de Entidades           │  │
+│  │             │  │   Gerador   │  │                                          │  │
+│  │ 800 tokens  │→│ text-embed  │→│  Gemini → Entidades + Relações           │  │
+│  │ 100 overlap │  │   ing-004   │  │  → Dedup → Embeddings → Armazenar       │  │
 │  └─────────────┘  └─────────────┘  └─────────────────────────────────────────┘  │
 │                                                                                   │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                         │
                                         ▼
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│                              EXTERNAL SERVICES                                    │
+│                             SERVIÇOS EXTERNOS                                     │
 │                                                                                   │
 │  ┌──────────────────────────────┐    ┌──────────────────────────────┐           │
-│  │        SUPABASE              │    │         GEMINI AI             │           │
+│  │         SUPABASE             │    │          GEMINI AI            │           │
 │  │                              │    │                               │           │
 │  │  ┌─────────┐  ┌─────────┐   │    │  ┌─────────────────────────┐  │           │
 │  │  │PostgreSQL│  │ Storage │   │    │  │  gemini-2.0-flash       │  │           │
-│  │  │+pgvector │  │ Bucket  │   │    │  │  • Content Generation   │  │           │
-│  │  │         │  │         │   │    │  │  • Vision (Images)       │  │           │
-│  │  │• docs   │  │• files  │   │    │  │  • Video Understanding   │  │           │
-│  │  │• chunks │  │• images │   │    │  │  • Audio Transcription   │  │           │
-│  │  │• entities│ │• videos │   │    │  │                          │  │           │
-│  │  │• relations││• audio  │   │    │  ├─────────────────────────┤  │           │
+│  │  │+pgvector │  │ Bucket  │   │    │  │  • Geração de Conteúdo  │  │           │
+│  │  │         │  │         │   │    │  │  • Visão (Imagens)       │  │           │
+│  │  │• docs   │  │• arquivos│   │    │  │  • Compreensão de Vídeo │  │           │
+│  │  │• chunks │  │• imagens │   │    │  │  • Transcrição de Áudio │  │           │
+│  │  │• entities│ │• vídeos  │   │    │  │                          │  │           │
+│  │  │• relations││• áudio   │   │    │  ├─────────────────────────┤  │           │
 │  │  └─────────┘  └─────────┘   │    │  │  text-embedding-004      │  │           │
-│  │                              │    │  │  768 dimensions          │  │           │
+│  │                              │    │  │  768 dimensões           │  │           │
 │  └──────────────────────────────┘    └──────────────────────────────┘           │
 │                                                                                   │
 │  ┌──────────────────────────────┐                                                │
-│  │     DOCLING SERVICE          │    Port 8000                                   │
-│  │     (Python FastAPI)         │    /parse endpoint                             │
-│  │                              │    PDF/DOCX/PPTX/XLSX → structured content    │
+│  │     SERVIÇO DOCLING          │    Porta 8000                                  │
+│  │     (Python FastAPI)         │    endpoint /parse                             │
+│  │                              │    PDF/DOCX/PPTX/XLSX → conteúdo estruturado  │
 │  └──────────────────────────────┘                                                │
 │                                                                                   │
 └──────────────────────────────────────────────────────────────────────────────────┘
@@ -126,136 +126,134 @@
 
 ---
 
-## Development Phases
+## Fases de Desenvolvimento
 
 ```
 ═══════════════════════════════════════════════════════════════════════════════════
-                        MEGARAG DEVELOPMENT JOURNEY
+                        JORNADA DE DESENVOLVIMENTO MEGARAG
 ═══════════════════════════════════════════════════════════════════════════════════
 
-     PHASE 1                PHASE 2                PHASE 3                PHASE 4
+     FASE 1                FASE 2                FASE 3                FASE 4
   ┌───────────┐          ┌───────────┐          ┌───────────┐          ┌───────────┐
-  │ SUPABASE  │          │ NEXT.JS   │          │   FILE    │          │   TEXT    │
-  │  SETUP    │   ──▶    │  PROJECT  │   ──▶    │  UPLOAD   │   ──▶    │ PROCESSING│
-  │           │          │  SETUP    │          │   & UI    │          │ PIPELINE  │
+  │  CONFIG   │          │  CONFIG   │          │  UPLOAD   │          │ PROCESS.  │
+  │ SUPABASE  │   ──▶    │ NEXT.JS   │   ──▶    │ ARQUIVO   │   ──▶    │  TEXTO    │
+  │           │          │  PROJETO  │          │   & UI    │          │ PIPELINE  │
   └───────────┘          └───────────┘          └───────────┘          └───────────┘
        │                      │                      │                      │
        ▼                      ▼                      ▼                      ▼
-  • PostgreSQL           • Next.js 14           • Drag-drop           • Token chunking
-  • pgvector ext         • TypeScript           • File preview        • Sentence-aware
-  • Storage bucket       • Tailwind CSS         • Upload API          • Embeddings
-  • RPC functions        • shadcn/ui            • Doc list            • Status tracking
+  • PostgreSQL           • Next.js 14           • Drag-drop           • Chunking tokens
+  • extensão pgvector    • TypeScript           • Preview arquivo     • Aware de sentença
+  • Bucket storage       • Tailwind CSS         • API Upload          • Embeddings
+  • Funções RPC          • shadcn/ui            • Lista docs          • Rastreio status
 
-
-     PHASE 5                PHASE 6                PHASE 7                PHASE 8
+     FASE 5                FASE 6                FASE 7                FASE 8
   ┌───────────┐          ┌───────────┐          ┌───────────┐          ┌───────────┐
-  │ DOCUMENT  │          │  VIDEO &  │          │  ENTITY   │          │   RAG     │
-  │PROCESSING │   ──▶    │   AUDIO   │   ──▶    │EXTRACTION │   ──▶    │  QUERY    │
-  │(PDF/DOCX) │          │PROCESSING │          │   & KG    │          │  SYSTEM   │
+  │ PROCESS.  │          │  VÍDEO &  │          │ EXTRAÇÃO  │          │  SISTEMA  │
+  │ DOCUMENTO │   ──▶    │   ÁUDIO   │   ──▶    │ ENTIDADES │   ──▶    │   QUERY   │
+  │(PDF/DOCX) │          │PROCESSAM. │          │   & KG    │          │    RAG    │
   └───────────┘          └───────────┘          └───────────┘          └───────────┘
        │                      │                      │                      │
        ▼                      ▼                      ▼                      ▼
-  • Docling svc          • Gemini File API     • 8 entity types       • 5 query modes
-  • Table extract        • Video analysis      • Relation types       • Vector search
-  • Image extract        • Audio transcript    • Deduplication        • Context build
-  • Content describe     • Timestamped chunks  • KG embeddings        • Citations
+  • Serviço Docling      • Gemini File API     • 8 tipos entidade     • 5 modos query
+  • Extração tabelas     • Análise vídeo       • Tipos de relação     • Busca vetorial
+  • Extração imagens     • Transcrição áudio   • Deduplicação         • Build contexto
+  • Descrever conteúdo   • Chunks timestamped  • Embeddings KG        • Citações
 
-
-     PHASE 9                PHASE 10               PHASE 11
+     FASE 9                FASE 10               FASE 11
   ┌───────────┐          ┌───────────┐          ┌───────────┐
-  │   CHAT    │          │ POLISH &  │          │  FEATURE  │
-  │ INTERFACE │   ──▶    │  DEPLOY   │   ──▶    │ENHANCEMENTS│
-  │           │          │           │          │ (LATEST)   │
+  │ INTERFACE │          │ POLIMENTO │          │  MELHORIAS │
+  │   CHAT    │   ──▶    │ & DEPLOY  │   ──▶    │ (RECENTE)  │
+  │           │          │           │          │            │
   └───────────┘          └───────────┘          └───────────┘
        │                      │                      │
        ▼                      ▼                      ▼
-  • Chat UI              • Dark mode            • Bulk uploads
-  • Mode selector        • Error boundary       • Cmd+K search
-  • Source refs          • Loading states       • Doc filters
-  • Session mgmt         • LLM caching          • Chat rename
-                         • SSE streaming        • Undo delete
+  • UI Chat              • Modo escuro          • Uploads em massa
+  • Seletor de modo      • Error boundary       • Busca Cmd+K
+  • Refs de fonte        • Estados loading      • Filtros docs
+  • Gestão sessão        • Cache LLM            • Renomear chat
+                         • Streaming SSE        • Desfazer delete
 
 ═══════════════════════════════════════════════════════════════════════════════════
-                           ALL PHASES COMPLETE ✅
+                           TODAS AS FASES COMPLETAS ✅
 ═══════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
 
-## Technology Stack
+## Stack Tecnológica
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│                              TECHNOLOGY STACK                                     │
+│                              STACK TECNOLÓGICA                                    │
 ├──────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                   │
-│  FRONTEND                        BACKEND                     AI/ML               │
-│  ─────────                       ───────                     ─────               │
-│  ┌─────────────────┐            ┌─────────────────┐         ┌──────────────────┐│
-│  │ Next.js 14      │            │ Next.js API     │         │ Gemini 2.0 Flash ││
-│  │ App Router      │            │ Routes          │         │ • 1M context     ││
-│  │                 │            │                 │         │ • Native video   ││
-│  │ React 18        │            │ Supabase JS     │         │ • Native audio   ││
-│  │ TypeScript      │            │ Client          │         │                  ││
-│  │                 │            │                 │         │ text-embedding   ││
-│  │ Tailwind CSS    │            │ Docling         │         │ -004             ││
-│  │ shadcn/ui       │            │ (Python/FastAPI)│         │ 768 dimensions   ││
-│  └─────────────────┘            └─────────────────┘         └──────────────────┘│
+│  FRONTEND                       BACKEND                      IA/ML               │
+│  ─────────                      ───────                      ─────               │
+│  ┌─────────────────┐           ┌─────────────────┐          ┌──────────────────┐│
+│  │ Next.js 14      │           │ Next.js API     │          │ Gemini 2.0 Flash ││
+│  │ App Router      │           │ Routes          │          │ • 1M contexto    ││
+│  │                 │           │                 │          │ • Vídeo nativo   ││
+│  │ React 18        │           │ Supabase JS     │          │ • Áudio nativo   ││
+│  │ TypeScript      │           │ Client          │          │                  ││
+│  │                 │           │                 │          │ text-embedding   ││
+│  │ Tailwind CSS    │           │ Docling         │          │ -004             ││
+│  │ shadcn/ui       │           │ (Python/FastAPI)│          │ 768 dimensões    ││
+│  └─────────────────┘           └─────────────────┘          └──────────────────┘│
 │                                                                                   │
-│  STORAGE                         DATABASE                    TOOLING             │
-│  ───────                         ────────                    ───────             │
-│  ┌─────────────────┐            ┌─────────────────┐         ┌──────────────────┐│
-│  │ Supabase        │            │ PostgreSQL      │         │ ESLint           ││
-│  │ Storage         │            │ + pgvector      │         │ Prettier         ││
-│  │                 │            │                 │         │ TypeScript       ││
-│  │ • documents     │            │ Tables:         │         │                  ││
-│  │   bucket        │            │ • documents     │         │ Vercel           ││
-│  │ • 100MB limit   │            │ • chunks        │         │ (deployment)     ││
-│  │ • private       │            │ • entities      │         │                  ││
-│  │                 │            │ • relations     │         │ Docker           ││
-│  └─────────────────┘            │ • llm_cache     │         │ (Docling svc)    ││
-│                                 └─────────────────┘         └──────────────────┘│
+│  ARMAZENAMENTO                  BANCO DE DADOS               FERRAMENTAS         │
+│  ─────────────                  ───────────────               ───────────         │
+│  ┌─────────────────┐           ┌─────────────────┐          ┌──────────────────┐│
+│  │ Supabase        │           │ PostgreSQL      │          │ ESLint           ││
+│  │ Storage         │           │ + pgvector      │          │ Prettier         ││
+│  │                 │           │                 │          │ TypeScript       ││
+│  │ • bucket        │           │ Tabelas:        │          │                  ││
+│  │   documents     │           │ • documents     │          │ Vercel           ││
+│  │ • limite 100MB  │           │ • chunks        │          │ (deploy)         ││
+│  │ • privado       │           │ • entities      │          │                  ││
+│  │                 │           │ • relations     │          │ Docker           ││
+│  └─────────────────┘           │ • llm_cache     │          │ (Serviço Docling)││
+│                                └─────────────────┘          └──────────────────┘│
 │                                                                                   │
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Data Flow
+## Fluxo de Dados
 
-### Document Upload & Processing Flow
+### Fluxo de Upload & Processamento de Documentos
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
-│                         DOCUMENT PROCESSING PIPELINE                             │
+│                      PIPELINE DE PROCESSAMENTO DE DOCUMENTOS                     │
 └─────────────────────────────────────────────────────────────────────────────────┘
 
-   USER                UPLOAD                   STORAGE                PROCESSING
+   USUÁRIO             UPLOAD                   STORAGE              PROCESSAMENTO
     │                    │                        │                        │
-    │  Drag & Drop       │                        │                        │
+    │  Arrasta & Solta   │                        │                        │
     │  ──────────────▶  │                        │                        │
-    │   file.pdf        │   Store File           │                        │
+    │   arquivo.pdf     │   Armazenar Arquivo    │                        │
     │                   │  ─────────────────────▶│                        │
     │                   │                        │   documents/uuid/      │
-    │                   │                        │   file.pdf             │
-    │                   │   Create DB Record     │                        │
+    │                   │                        │   arquivo.pdf          │
+    │                   │   Criar Registro DB    │                        │
     │                   │  ─────────────────────▶│                        │
     │                   │                        │   status: 'pending'    │
     │                   │                        │                        │
-    │                   │   Trigger Processing   │                        │
+    │                   │   Disparar Processam.  │                        │
     │                   │  ──────────────────────────────────────────────▶│
     │                   │                        │                        │
-    │                   │                        │       ROUTER           │
+    │                   │                        │       ROTEADOR         │
     │                   │                        │    ┌─────────────┐     │
-    │                   │                        │    │ Detect Type │     │
-    │                   │                        │    │ Route to    │     │
-    │                   │                        │    │ Processor   │     │
+    │                   │                        │    │ Detectar    │     │
+    │                   │                        │    │ Tipo e      │     │
+    │                   │                        │    │ Rotear      │     │
     │                   │                        │    └──────┬──────┘     │
     │                   │                        │           │            │
     │                   │                        │           ▼            │
     │                   │                        │    ┌─────────────┐     │
-    │                   │                        │    │  PROCESSOR  │     │
-    │                   │                        │    │ (see below) │     │
+    │                   │                        │    │ PROCESSADOR │     │
+    │                   │                        │    │ (ver abaixo)│     │
     │                   │                        │    └──────┬──────┘     │
     │                   │                        │           │            │
     │                   │                        │           ▼            │
@@ -274,74 +272,74 @@
     │                   │                        │           │            │
     │                   │                        │           ▼            │
     │                   │                        │    ┌─────────────┐     │
-    │                   │                        │    │  ENTITIES   │     │
-    │                   │                        │    │ Extraction  │     │
-    │                   │                        │    │ + Relations │     │
+    │                   │                        │    │  ENTIDADES  │     │
+    │                   │                        │    │  Extração   │     │
+    │                   │                        │    │ + Relações  │     │
     │                   │                        │    └──────┬──────┘     │
     │                   │                        │           │            │
-    │                   │   Store Chunks         │           │            │
+    │                   │   Armazenar Chunks     │           │            │
     │                   │  ◀──────────────────────────────────            │
     │                   │                        │                        │
-    │                   │   Update Status        │                        │
+    │                   │   Atualizar Status     │                        │
     │                   │  ◀──────────────────────────────────            │
-    │   Processing      │                        │   status: 'processed'  │
-    │   Complete        │                        │                        │
+    │  Processamento    │                        │   status: 'processed'  │
+    │  Completo         │                        │                        │
     │  ◀───────────────│                        │                        │
     │                   │                        │                        │
 ```
 
-### Processor-Specific Flows
+### Fluxos Específicos por Processador
 
 ```
 ═══════════════════════════════════════════════════════════════════════════════════
-                          FILE TYPE PROCESSING FLOWS
+                        FLUXOS DE PROCESSAMENTO POR TIPO DE ARQUIVO
 ═══════════════════════════════════════════════════════════════════════════════════
 
-TEXT FILES (TXT, MD)
-────────────────────
-    File ──▶ Read Content ──▶ Token Chunking ──▶ Embeddings ──▶ Entities ──▶ Store
-                                (800/100)
-
-DOCUMENTS (PDF, DOCX, PPTX, XLSX)
-─────────────────────────────────
-    File ──▶ Docling Service ──▶ Extract Content ──▶ Per-Type Processing ──▶ Store
-                │
-                ├── Text Blocks ──▶ Chunking ──▶ Embeddings
-                ├── Tables ──▶ Gemini Describe ──▶ Embeddings
-                └── Images ──▶ Gemini Vision ──▶ Embeddings
-
-IMAGES (JPG, PNG, GIF, WebP)
-────────────────────────────
-    File ──▶ Gemini Vision ──▶ Generate Description ──▶ Embeddings ──▶ Store
-                               "Describe this image
-                                for semantic search"
-
-VIDEO (MP4, WebM, MOV, AVI)
+ARQUIVOS DE TEXTO (TXT, MD)
 ───────────────────────────
-    File ──▶ Upload to Gemini ──▶ Wait for Processing ──▶ Analyze Video ──▶ Store
-                File API            (polling)              │
-                                                          ├── Overview chunk
-                                                          ├── Key moment chunks
-                                                          └── 30s segment chunks
+    Arquivo ──▶ Ler Conteúdo ──▶ Chunking Tokens ──▶ Embeddings ──▶ Entidades ──▶ Armazenar
+                                    (800/100)
 
-AUDIO (MP3, WAV, OGG, FLAC, M4A, AAC)
-─────────────────────────────────────
-    File ──▶ Upload to Gemini ──▶ Wait for Processing ──▶ Transcribe ──▶ Store
+DOCUMENTOS (PDF, DOCX, PPTX, XLSX)
+──────────────────────────────────
+    Arquivo ──▶ Serviço Docling ──▶ Extrair Conteúdo ──▶ Processamento por Tipo ──▶ Armazenar
+                │
+                ├── Blocos de Texto ──▶ Chunking ──▶ Embeddings
+                ├── Tabelas ──▶ Gemini Descreve ──▶ Embeddings
+                └── Imagens ──▶ Gemini Vision ──▶ Embeddings
+
+IMAGENS (JPG, PNG, GIF, WebP)
+─────────────────────────────
+    Arquivo ──▶ Gemini Vision ──▶ Gerar Descrição ──▶ Embeddings ──▶ Armazenar
+                                  "Descreva esta imagem
+                                   para busca semântica"
+
+VÍDEO (MP4, WebM, MOV, AVI)
+───────────────────────────
+    Arquivo ──▶ Upload Gemini ──▶ Aguardar Processam. ──▶ Analisar Vídeo ──▶ Armazenar
                 File API            (polling)              │
-                                                          ├── Summary chunk
-                                                          ├── Topic chunks
-                                                          └── Token-based chunks
+                                                          ├── Chunk visão geral
+                                                          ├── Chunks momentos-chave
+                                                          └── Chunks segmentos 30s
+
+ÁUDIO (MP3, WAV, OGG, FLAC, M4A, AAC)
+─────────────────────────────────────
+    Arquivo ──▶ Upload Gemini ──▶ Aguardar Processam. ──▶ Transcrever ──▶ Armazenar
+                File API            (polling)              │
+                                                          ├── Chunk resumo
+                                                          ├── Chunks por tópico
+                                                          └── Chunks baseados em token
 
 ═══════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
 
-## Database Schema
+## Schema do Banco de Dados
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│                              DATABASE SCHEMA                                      │
+│                           SCHEMA DO BANCO DE DADOS                                │
 └──────────────────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────┐
@@ -380,7 +378,7 @@ AUDIO (MP3, WAV, OGG, FLAC, M4A, AAC)
 │ metadata          JSONB          DEFAULT '{}'                   │
 │ created_at        TIMESTAMP      DEFAULT NOW()                  │
 ├─────────────────────────────────────────────────────────────────┤
-│ INDEXES:                                                         │
+│ ÍNDICES:                                                         │
 │ • idx_chunks_document_id (document_id)                          │
 │ • idx_chunks_vector HNSW (content_vector vector_cosine_ops)     │
 └─────────────────────────────────────────────────────────────────┘
@@ -397,7 +395,7 @@ AUDIO (MP3, WAV, OGG, FLAC, M4A, AAC)
 │ source_chunk_ids  JSONB          DEFAULT '[]'                   │
 │ created_at        TIMESTAMP      DEFAULT NOW()                  │
 ├─────────────────────────────────────────────────────────────────┤
-│ INDEXES:                                                         │
+│ ÍNDICES:                                                         │
 │ • idx_entities_name (entity_name)                               │
 │ • idx_entities_vector HNSW (content_vector vector_cosine_ops)   │
 └─────────────────────────────────────────────────────────────────┘
@@ -409,13 +407,13 @@ AUDIO (MP3, WAV, OGG, FLAC, M4A, AAC)
 │ workspace         VARCHAR(255)   DEFAULT 'default'              │
 │ source_entity_id  VARCHAR(512)                                  │
 │ target_entity_id  VARCHAR(512)                                  │
-│ relation_type     VARCHAR(256)   WORKS_FOR, LOCATED_IN, etc.   │
+│ relation_type     VARCHAR(256)   TRABALHA_PARA, LOCALIZADO, etc.│
 │ description       TEXT                                          │
 │ content_vector    VECTOR(768)                                   │
 │ source_chunk_ids  JSONB          DEFAULT '[]'                   │
 │ created_at        TIMESTAMP      DEFAULT NOW()                  │
 ├─────────────────────────────────────────────────────────────────┤
-│ INDEXES:                                                         │
+│ ÍNDICES:                                                         │
 │ • idx_relations_source (source_entity_id)                       │
 │ • idx_relations_target (target_entity_id)                       │
 │ • idx_relations_vector HNSW (content_vector vector_cosine_ops)  │
@@ -425,48 +423,48 @@ AUDIO (MP3, WAV, OGG, FLAC, M4A, AAC)
 │                         llm_cache                                │
 ├─────────────────────────────────────────────────────────────────┤
 │ id              VARCHAR(255)   PRIMARY KEY                      │
-│ prompt_hash     VARCHAR(64)    (SHA-256 of prompt)             │
+│ prompt_hash     VARCHAR(64)    (SHA-256 do prompt)             │
 │ response        TEXT                                            │
 │ created_at      TIMESTAMP      DEFAULT NOW()                    │
 ├─────────────────────────────────────────────────────────────────┤
-│ INDEX: idx_cache_prompt_hash (prompt_hash)                      │
+│ ÍNDICE: idx_cache_prompt_hash (prompt_hash)                     │
 └─────────────────────────────────────────────────────────────────┘
 
 ═══════════════════════════════════════════════════════════════════════════════════
-                              RPC FUNCTIONS
+                              FUNÇÕES RPC
 ═══════════════════════════════════════════════════════════════════════════════════
 
 search_chunks(query_embedding, match_threshold, match_count)
-    → Returns chunks with similarity scores via cosine distance
+    → Retorna chunks com scores de similaridade via distância cosseno
 
 search_entities(query_embedding, match_threshold, match_count)
-    → Returns entities with similarity scores
+    → Retorna entidades com scores de similaridade
 
 search_relations(query_embedding, match_threshold, match_count)
-    → Returns relations with similarity scores
+    → Retorna relações com scores de similaridade
 ```
 
 ---
 
-## RAG Query System
+## Sistema de Query RAG
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
-│                              RAG QUERY SYSTEM                                     │
+│                           SISTEMA DE QUERY RAG                                    │
 └──────────────────────────────────────────────────────────────────────────────────┘
 
-USER QUERY: "What is the relationship between Google and AI?"
+QUERY DO USUÁRIO: "Qual é a relação entre Google e IA?"
                                     │
                                     ▼
                           ┌─────────────────┐
-                          │  Generate Query │
-                          │    Embedding    │
+                          │ Gerar Embedding │
+                          │    da Query     │
                           │  (768 dims)     │
                           └────────┬────────┘
                                    │
                                    ▼
                  ┌─────────────────────────────────────┐
-                 │          SELECT QUERY MODE          │
+                 │       SELECIONAR MODO DE QUERY      │
                  └─────────────────────────────────────┘
                    │       │       │       │       │
                    ▼       ▼       ▼       ▼       ▼
@@ -476,34 +474,34 @@ USER QUERY: "What is the relationship between Google and AI?"
                   │       │       │       │        │
 
 ═══════════════════════════════════════════════════════════════════════════════════
-                              QUERY MODES EXPLAINED
+                           MODOS DE QUERY EXPLICADOS
 ═══════════════════════════════════════════════════════════════════════════════════
 
-NAIVE MODE
+MODO NAIVE
 ──────────
-    Query Embedding ──▶ search_chunks() ──▶ Top K Chunks ──▶ Context
+    Embedding Query ──▶ search_chunks() ──▶ Top K Chunks ──▶ Contexto
 
-    • Simplest mode - pure vector search on chunks
-    • Best for: Simple fact lookup, direct questions
+    • Modo mais simples - busca vetorial pura em chunks
+    • Melhor para: Busca simples de fatos, perguntas diretas
 
 
-LOCAL MODE
+MODO LOCAL
 ──────────
-    Query Embedding ──▶ search_entities() ──▶ Entity IDs
+    Embedding Query ──▶ search_entities() ──▶ IDs de Entidade
                                                    │
                                                    ▼
-                        Get source_chunk_ids from matched entities
+                        Obter source_chunk_ids das entidades correspondentes
                                                    │
                                                    ▼
-                                            Related Chunks ──▶ Context
+                                            Chunks Relacionados ──▶ Contexto
 
-    • Entity-centric retrieval
-    • Best for: "Tell me about [Person/Company/Location]"
+    • Recuperação centrada em entidades
+    • Melhor para: "Fale sobre [Pessoa/Empresa/Local]"
 
 
-GLOBAL MODE
+MODO GLOBAL
 ───────────
-    Query Embedding ──▶ search_relations() ──▶ Relations
+    Embedding Query ──▶ search_relations() ──▶ Relações
                                                    │
                         ┌──────────────────────────┴──────────────────────────┐
                         ▼                                                      ▼
@@ -511,290 +509,290 @@ GLOBAL MODE
                         │                                                      │
                         └──────────────────────────┬──────────────────────────┘
                                                    │
-                                          Get Entities ──▶ Get Chunks ──▶ Context
+                                          Obter Entidades ──▶ Obter Chunks ──▶ Contexto
 
-    • Relationship-focused traversal
-    • Best for: "How does X relate to Y?", "What connects A and B?"
+    • Travessia focada em relacionamentos
+    • Melhor para: "Como X se relaciona com Y?", "O que conecta A e B?"
 
 
-HYBRID MODE
+MODO HYBRID
 ───────────
-    Query Embedding ──┬──▶ LOCAL MODE  ──▶ Chunks Set A
+    Embedding Query ──┬──▶ MODO LOCAL  ──▶ Conjunto Chunks A
                       │
-                      └──▶ GLOBAL MODE ──▶ Chunks Set B
+                      └──▶ MODO GLOBAL ──▶ Conjunto Chunks B
                                                    │
-                                          Deduplicate & Merge ──▶ Context
+                                          Deduplicar & Mesclar ──▶ Contexto
 
-    • Combines local + global
-    • Best for: Complex queries needing both entity and relationship context
+    • Combina local + global
+    • Melhor para: Queries complexas precisando de contexto de entidade e relação
 
 
-MIX MODE (DEFAULT)
-──────────────────
-    Query Embedding ──┬──▶ search_chunks()    ──▶ Chunks
+MODO MIX (PADRÃO)
+─────────────────
+    Embedding Query ──┬──▶ search_chunks()    ──▶ Chunks
                       │
-                      ├──▶ search_entities()  ──▶ Entities ──▶ Related Chunks
+                      ├──▶ search_entities()  ──▶ Entidades ──▶ Chunks Relacionados
                       │
-                      └──▶ search_relations() ──▶ Relations ──▶ Connected Chunks
+                      └──▶ search_relations() ──▶ Relações ──▶ Chunks Conectados
                                                    │
-                                          Merge All + Deduplicate ──▶ Context
+                                          Mesclar Tudo + Deduplicar ──▶ Contexto
 
-    • Full hybrid: chunks + entities + relations
-    • Best for: Complex questions requiring comprehensive context
+    • Híbrido completo: chunks + entidades + relações
+    • Melhor para: Perguntas complexas requerendo contexto abrangente
 
 ═══════════════════════════════════════════════════════════════════════════════════
-                            RESPONSE GENERATION
+                            GERAÇÃO DE RESPOSTA
 ═══════════════════════════════════════════════════════════════════════════════════
 
-    Context + Query ──▶ Gemini 2.0 Flash ──▶ Response with [Source N] citations
+    Contexto + Query ──▶ Gemini 2.0 Flash ──▶ Resposta com citações [Fonte N]
 
-    System Prompt:
-    "You are a helpful assistant. Answer based on provided context.
-     Cite sources using [Source N] format. Be concise but thorough."
+    Prompt de Sistema:
+    "Você é um assistente útil. Responda baseado no contexto fornecido.
+     Cite fontes usando formato [Fonte N]. Seja conciso mas completo."
 
-    User Prompt:
-    "## Context
-     ### Entities: {entity_descriptions}
-     ### Relations: {relation_descriptions}
-     ### Sources: {chunk_contents}
+    Prompt do Usuário:
+    "## Contexto
+     ### Entidades: {descrições_entidades}
+     ### Relações: {descrições_relações}
+     ### Fontes: {conteúdos_chunks}
 
-     ## Question: {user_query}
+     ## Pergunta: {query_usuário}
 
-     Provide answer with citations."
+     Forneça resposta com citações."
 ```
 
 ---
 
-## Component Architecture
+## Arquitetura de Componentes
 
 ```
 ═══════════════════════════════════════════════════════════════════════════════════
-                           FRONTEND COMPONENTS
+                           COMPONENTES FRONTEND
 ═══════════════════════════════════════════════════════════════════════════════════
 
 src/components/
-├── index.ts                    # Barrel exports
+├── index.ts                    # Exportações barrel
 │
-├── DocumentUploader.tsx        # Drag-drop file upload with:
-│   │                           # • Multi-file support
-│   │                           # • Parallel uploads (max 3)
-│   │                           # • XHR progress tracking
-│   │                           # • Cancel/retry functionality
-│   │                           # • Summary bar with stats
+├── DocumentUploader.tsx        # Upload drag-drop com:
+│   │                           # • Suporte multi-arquivo
+│   │                           # • Uploads paralelos (máx 3)
+│   │                           # • Rastreio progresso XHR
+│   │                           # • Funcionalidade cancelar/retry
+│   │                           # • Barra resumo com stats
 │   │
-├── DocumentList.tsx            # Document management with:
-│   │                           # • Search bar
-│   │                           # • Status filters (All/Ready/Processing/Failed)
-│   │                           # • Multi-select checkboxes
-│   │                           # • Bulk delete with 5s undo
-│   │                           # • Inline rename
+├── DocumentList.tsx            # Gestão documentos com:
+│   │                           # • Barra de busca
+│   │                           # • Filtros de status (Todos/Pronto/Processando/Falhou)
+│   │                           # • Checkboxes multi-select
+│   │                           # • Delete em massa com 5s para desfazer
+│   │                           # • Renomear inline
 │   │
-├── ChatInterface.tsx           # Chat UI with:
-│   │                           # • Query mode selector
-│   │                           # • Message history
+├── ChatInterface.tsx           # UI Chat com:
+│   │                           # • Seletor modo query
+│   │                           # • Histórico mensagens
 │   │                           # • Auto-scroll
-│   │                           # • Loading states
+│   │                           # • Estados de loading
 │   │
-├── ChatMessage.tsx             # Message display with:
-│   │                           # • User/assistant avatars
-│   │                           # • Markdown rendering
-│   │                           # • Copy button (hover)
-│   │                           # • Inline source badges
+├── ChatMessage.tsx             # Display de mensagem com:
+│   │                           # • Avatares usuário/assistente
+│   │                           # • Renderização Markdown
+│   │                           # • Botão copiar (hover)
+│   │                           # • Badges de fonte inline
 │   │
-├── ChatHistory.tsx             # Session sidebar with:
-│   │                           # • Session list
-│   │                           # • Inline rename (click pencil)
-│   │                           # • Delete button
-│   │                           # • Relative timestamps
+├── ChatHistory.tsx             # Sidebar de sessões com:
+│   │                           # • Lista de sessões
+│   │                           # • Renomear inline (clique lápis)
+│   │                           # • Botão deletar
+│   │                           # • Timestamps relativos
 │   │
-├── CommandPalette.tsx          # Global search (Cmd+K):
-│   │                           # • Search documents
-│   │                           # • Search entities
-│   │                           # • Quick navigation
-│   │                           # • Keyboard navigation
+├── CommandPalette.tsx          # Busca global (Cmd+K):
+│   │                           # • Buscar documentos
+│   │                           # • Buscar entidades
+│   │                           # • Navegação rápida
+│   │                           # • Navegação por teclado
 │   │
-├── SourceReferences.tsx        # Expandable source panel
-├── DataExplorer.tsx            # Entity/relation explorer
-├── ThemeProvider.tsx           # Dark mode context
-├── ThemeToggle.tsx             # Theme switcher dropdown
-├── ErrorBoundary.tsx           # Error handling with retry
-├── DocumentListSkeleton.tsx    # Loading skeletons
-└── Logo.tsx                    # Brand logo
+├── SourceReferences.tsx        # Painel de fontes expansível
+├── DataExplorer.tsx            # Explorador entidade/relação
+├── ThemeProvider.tsx           # Contexto modo escuro
+├── ThemeToggle.tsx             # Dropdown alternador de tema
+├── ErrorBoundary.tsx           # Tratamento de erro com retry
+├── DocumentListSkeleton.tsx    # Skeletons de loading
+└── Logo.tsx                    # Logo da marca
 
 ═══════════════════════════════════════════════════════════════════════════════════
-                           BACKEND MODULES
+                           MÓDULOS BACKEND
 ═══════════════════════════════════════════════════════════════════════════════════
 
 src/lib/
 ├── supabase/
-│   ├── client.ts              # Browser client (anon key)
-│   └── server.ts              # Server client (service role)
+│   ├── client.ts              # Cliente browser (chave anon)
+│   └── server.ts              # Cliente servidor (service role)
 │
 ├── gemini/
-│   ├── client.ts              # Gemini AI client
+│   ├── client.ts              # Cliente Gemini AI
 │   │                          # • generateContent()
 │   │                          # • uploadFileToGemini()
 │   │                          # • generateContentWithFile()
-│   ├── embeddings.ts          # Embedding generation
+│   ├── embeddings.ts          # Geração de embedding
 │   │                          # • generateEmbedding()
 │   │                          # • generateEmbeddingsBatch()
-│   ├── cache.ts               # LLM response caching
-│   ├── factory.ts             # Client factory (multi-org)
-│   └── models.ts              # Model configurations
+│   ├── cache.ts               # Cache de resposta LLM
+│   ├── factory.ts             # Factory de cliente (multi-org)
+│   └── models.ts              # Configurações de modelo
 │
 ├── processing/
-│   ├── router.ts              # File type → processor routing
-│   ├── text-processor.ts      # TXT/MD processing
+│   ├── router.ts              # Tipo arquivo → roteamento processador
+│   ├── text-processor.ts      # Processamento TXT/MD
 │   ├── document-processor.ts  # PDF/DOCX via Docling
-│   ├── image-processor.ts     # Image → Gemini Vision
-│   ├── video-processor.ts     # Video → Gemini File API
-│   └── audio-processor.ts     # Audio → Gemini File API
+│   ├── image-processor.ts     # Imagem → Gemini Vision
+│   ├── video-processor.ts     # Vídeo → Gemini File API
+│   └── audio-processor.ts     # Áudio → Gemini File API
 │
 ├── rag/
-│   ├── retriever.ts           # Multi-mode retrieval
+│   ├── retriever.ts           # Recuperação multi-modo
 │   │                          # • retrieve(query, mode, workspace, topK)
 │   │                          # • searchChunks/Entities/Relations
-│   ├── response-generator.ts  # Context → Gemini → Response
-│   └── index.ts               # Module exports
+│   ├── response-generator.ts  # Contexto → Gemini → Resposta
+│   └── index.ts               # Exportações do módulo
 │
 └── auth/
-    ├── admin-auth.ts          # Admin session management
-    ├── api-auth.ts            # API key validation
-    └── context.ts             # Auth context utilities
+    ├── admin-auth.ts          # Gestão sessão admin
+    ├── api-auth.ts            # Validação API key
+    └── context.ts             # Utilitários contexto auth
 ```
 
 ---
 
-## API Reference
+## Referência da API
 
 ```
 ═══════════════════════════════════════════════════════════════════════════════════
-                              API ENDPOINTS
+                              ENDPOINTS DA API
 ═══════════════════════════════════════════════════════════════════════════════════
 
-DOCUMENTS
-─────────
-POST   /api/upload              Upload file, triggers processing
+DOCUMENTOS
+──────────
+POST   /api/upload              Upload arquivo, dispara processamento
        Body: FormData { file }
-       Returns: { documentId, status, message }
+       Retorna: { documentId, status, message }
 
-GET    /api/documents           List documents (paginated)
+GET    /api/documents           Listar documentos (paginado)
        Query: ?page=1&limit=20&status=processed
-       Returns: { documents[], total, page, limit }
+       Retorna: { documents[], total, page, limit }
 
-DELETE /api/documents           Delete document + chunks
+DELETE /api/documents           Deletar documento + chunks
        Query: ?id=doc-uuid
-       Returns: { success: true }
+       Retorna: { success: true }
 
-PATCH  /api/documents           Rename document
+PATCH  /api/documents           Renomear documento
        Body: { id, file_name }
-       Returns: { success: true }
+       Retorna: { success: true }
 
-GET    /api/documents/[id]/details  Get document with chunks
-       Returns: { document, chunks[] }
-
-
-PROCESSING STATUS
-─────────────────
-GET    /api/status/[id]         Get processing status
-       Returns: { status, chunks_count, error_message }
-
-GET    /api/status/[id]/stream  SSE status updates
-       Returns: EventStream { status, chunks_count }
+GET    /api/documents/[id]/details  Obter documento com chunks
+       Retorna: { document, chunks[] }
 
 
-RAG QUERY
+STATUS DE PROCESSAMENTO
+───────────────────────
+GET    /api/status/[id]         Obter status de processamento
+       Retorna: { status, chunks_count, error_message }
+
+GET    /api/status/[id]/stream  Atualizações de status SSE
+       Retorna: EventStream { status, chunks_count }
+
+
+QUERY RAG
 ─────────
-POST   /api/query               Execute RAG query
+POST   /api/query               Executar query RAG
        Body: { query, mode?, workspace?, top_k? }
-       Returns: { response, sources[], entities[] }
+       Retorna: { response, sources[], entities[] }
 
-GET    /api/query               API documentation
+GET    /api/query               Documentação da API
 
 
 CHAT
 ────
-GET    /api/chat                List chat sessions
+GET    /api/chat                Listar sessões de chat
        Query: ?limit=20
-       Returns: { sessions[] }
+       Retorna: { sessions[] }
 
-POST   /api/chat                Create new session
+POST   /api/chat                Criar nova sessão
        Body: { title?, system_prompt?, model? }
-       Returns: { id, title, ... }
+       Retorna: { id, title, ... }
 
-GET    /api/chat/[sessionId]    Get session with messages
-       Returns: { session, messages[] }
+GET    /api/chat/[sessionId]    Obter sessão com mensagens
+       Retorna: { session, messages[] }
 
-PATCH  /api/chat/[sessionId]    Update session
+PATCH  /api/chat/[sessionId]    Atualizar sessão
        Body: { title?, system_prompt?, model? }
-       Returns: { success: true }
+       Retorna: { success: true }
 
-DELETE /api/chat/[sessionId]    Delete session
-       Returns: { success: true }
+DELETE /api/chat/[sessionId]    Deletar sessão
+       Retorna: { success: true }
 
-POST   /api/chat/[sessionId]/messages  Send message
+POST   /api/chat/[sessionId]/messages  Enviar mensagem
        Body: { content, role, mode? }
-       Returns: { message, response?, sources? }
+       Retorna: { message, response?, sources? }
 
 
-SEARCH
-──────
-GET    /api/search              Global search
-       Query: ?q=search+term
-       Returns: { documents[], entities[], navigation[] }
+BUSCA
+─────
+GET    /api/search              Busca global
+       Query: ?q=termo+busca
+       Retorna: { documents[], entities[], navigation[] }
 
 
-HEALTH
-──────
-GET    /api/health              System health check
-       Returns: { status: 'ok', timestamp }
+SAÚDE
+─────
+GET    /api/health              Verificação de saúde do sistema
+       Retorna: { status: 'ok', timestamp }
 
 
-V1 API (Public, requires API key)
-─────────────────────────────────
-All above endpoints also available under /api/v1/* with API key auth:
-Header: X-API-Key: <key>
+API V1 (Pública, requer API key)
+────────────────────────────────
+Todos endpoints acima também disponíveis em /api/v1/* com auth por API key:
+Header: X-API-Key: <chave>
 
 ═══════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
 
-## Deployment
+## Deploy
 
 ```
 ═══════════════════════════════════════════════════════════════════════════════════
-                           DEPLOYMENT ARCHITECTURE
+                           ARQUITETURA DE DEPLOY
 ═══════════════════════════════════════════════════════════════════════════════════
 
 ┌───────────────────────────────────────────────────────────────────────────────┐
-│                              PRODUCTION SETUP                                  │
+│                              SETUP DE PRODUÇÃO                                 │
 └───────────────────────────────────────────────────────────────────────────────┘
 
                               ┌─────────────────┐
-                              │    CLOUDFLARE   │
-                              │    (optional)   │
+                              │   CLOUDFLARE    │
+                              │   (opcional)    │
                               │    CDN + WAF    │
                               └────────┬────────┘
                                        │
                                        ▼
 ┌───────────────────────────────────────────────────────────────────────────────┐
-│                               VERCEL                                           │
+│                                VERCEL                                          │
 │  ┌─────────────────────────────────────────────────────────────────────────┐  │
-│  │                        Next.js Application                               │  │
+│  │                      Aplicação Next.js                                   │  │
 │  │                                                                          │  │
 │  │  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐                 │  │
-│  │  │   Pages     │    │   API       │    │   Static    │                 │  │
-│  │  │  (SSR/SSG)  │    │   Routes    │    │   Assets    │                 │  │
-│  │  │             │    │   (Edge)    │    │   (CDN)     │                 │  │
+│  │  │   Páginas   │    │     API     │    │   Assets    │                 │  │
+│  │  │  (SSR/SSG)  │    │   Routes    │    │  Estáticos  │                 │  │
+│  │  │             │    │   (Edge)    │    │    (CDN)    │                 │  │
 │  │  └─────────────┘    └─────────────┘    └─────────────┘                 │  │
 │  │                                                                          │  │
-│  │  Environment Variables:                                                  │  │
+│  │  Variáveis de Ambiente:                                                  │  │
 │  │  • NEXT_PUBLIC_SUPABASE_URL                                             │  │
 │  │  • NEXT_PUBLIC_SUPABASE_ANON_KEY                                        │  │
 │  │  • SUPABASE_SERVICE_ROLE_KEY                                            │  │
 │  │  • GOOGLE_AI_API_KEY                                                    │  │
-│  │  • DOCLING_SERVICE_URL (optional)                                       │  │
+│  │  • DOCLING_SERVICE_URL (opcional)                                       │  │
 │  └─────────────────────────────────────────────────────────────────────────┘  │
 └──────────────────────────────────────┬────────────────────────────────────────┘
                                        │
@@ -802,17 +800,17 @@ Header: X-API-Key: <key>
            │                           │                           │
            ▼                           ▼                           ▼
 ┌─────────────────────┐    ┌─────────────────────┐    ┌─────────────────────┐
-│    SUPABASE         │    │    GOOGLE AI        │    │  DOCLING SERVICE    │
+│     SUPABASE        │    │     GOOGLE AI       │    │  SERVIÇO DOCLING    │
 │                     │    │                     │    │  (Railway/Render)   │
 │  • PostgreSQL       │    │  • Gemini Flash     │    │                     │
-│  • pgvector         │    │  • Embedding API    │    │  • Python/FastAPI   │
-│  • Storage          │    │  • File API         │    │  • Document parsing │
-│  • Auth (optional)  │    │                     │    │                     │
+│  • pgvector         │    │  • API Embedding    │    │  • Python/FastAPI   │
+│  • Storage          │    │  • File API         │    │  • Parsing docs     │
+│  • Auth (opcional)  │    │                     │    │                     │
 └─────────────────────┘    └─────────────────────┘    └─────────────────────┘
 
 
 ═══════════════════════════════════════════════════════════════════════════════════
-                           LOCAL DEVELOPMENT
+                           DESENVOLVIMENTO LOCAL
 ═══════════════════════════════════════════════════════════════════════════════════
 
 Terminal 1 (Next.js):
@@ -820,13 +818,13 @@ Terminal 1 (Next.js):
   $ npm run dev
   → http://localhost:3000
 
-Terminal 2 (Docling - optional for PDF/Office):
+Terminal 2 (Docling - opcional para PDF/Office):
   $ cd megarag/docling-service
   $ source venv/bin/activate
   $ uvicorn main:app --port 8000
   → http://localhost:8000
 
-Environment (.env.local):
+Ambiente (.env.local):
   NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
   SUPABASE_SERVICE_ROLE_KEY=eyJ...
@@ -838,61 +836,61 @@ Environment (.env.local):
 
 ---
 
-## Quick Reference
+## Referência Rápida
 
 ```
 ═══════════════════════════════════════════════════════════════════════════════════
-                              QUICK REFERENCE
+                              REFERÊNCIA RÁPIDA
 ═══════════════════════════════════════════════════════════════════════════════════
 
-SUPPORTED FILE TYPES
-────────────────────
-Text:     TXT, MD
-Docs:     PDF, DOCX, PPTX, XLSX (requires Docling)
-Images:   JPG, PNG, GIF, WebP
-Video:    MP4, WebM, MOV, AVI
-Audio:    MP3, WAV, OGG, FLAC, M4A, AAC
+TIPOS DE ARQUIVO SUPORTADOS
+───────────────────────────
+Texto:     TXT, MD
+Docs:      PDF, DOCX, PPTX, XLSX (requer Docling)
+Imagens:   JPG, PNG, GIF, WebP
+Vídeo:     MP4, WebM, MOV, AVI
+Áudio:     MP3, WAV, OGG, FLAC, M4A, AAC
 
 
-QUERY MODES
-───────────
-naive   → Vector search only              (simple facts)
-local   → Entity-centric search           (about X)
-global  → Relationship traversal          (X relates to Y)
-hybrid  → local + global                  (balanced)
-mix     → chunks + entities + relations   (comprehensive, DEFAULT)
+MODOS DE QUERY
+──────────────
+naive   → Apenas busca vetorial             (fatos simples)
+local   → Busca centrada em entidade        (sobre X)
+global  → Travessia de relacionamentos      (X se relaciona com Y)
+hybrid  → local + global                    (balanceado)
+mix     → chunks + entidades + relações     (abrangente, PADRÃO)
 
 
-ENTITY TYPES
-────────────
+TIPOS DE ENTIDADE
+─────────────────
 PERSON, ORGANIZATION, LOCATION, EVENT,
 CONCEPT, TECHNOLOGY, PRODUCT, DATE
 
 
-KEY KEYBOARD SHORTCUTS
-──────────────────────
-Cmd+K (Ctrl+K)  → Open global search
-Enter           → Send chat message
-Shift+Enter     → New line in chat
-Escape          → Close dialogs
+ATALHOS DE TECLADO
+──────────────────
+Cmd+K (Ctrl+K)  → Abrir busca global
+Enter           → Enviar mensagem no chat
+Shift+Enter     → Nova linha no chat
+Escape          → Fechar diálogos
 
 
-PROJECT STRUCTURE
-─────────────────
+ESTRUTURA DO PROJETO
+────────────────────
 megarag/
 ├── src/
-│   ├── app/           # Pages & API routes
-│   ├── components/    # React components
-│   ├── lib/           # Business logic
-│   └── types/         # TypeScript definitions
-├── docling-service/   # Python document parser
-├── public/            # Static assets
-└── vercel.json        # Deploy config
+│   ├── app/           # Páginas & rotas API
+│   ├── components/    # Componentes React
+│   ├── lib/           # Lógica de negócio
+│   └── types/         # Definições TypeScript
+├── docling-service/   # Parser de documento Python
+├── public/            # Assets estáticos
+└── vercel.json        # Config de deploy
 
 ═══════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
 
-*Last updated: 2025-12-22*
-*Version: 1.0 (All 10 phases complete + enhancements)*
+*Última atualização: 22-12-2025*
+*Versão: 1.0 (Todas as 10 fases completas + melhorias)*
