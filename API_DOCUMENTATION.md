@@ -1,6 +1,6 @@
-# Documentação da API MegaRAG
+# Documentaçêo da API MegaRAG
 
-Referência completa da API para integrar o MegaRAG com seu painel de administração ou aplicações externas.
+Referência completa da API para integrar o MegaRAG com seu painel de administraçêo ou aplicações externas.
 
 **URL Base:** `https://seu-dominio.com` (ou `http://localhost:3000` para desenvolvimento local)
 
@@ -8,10 +8,10 @@ Referência completa da API para integrar o MegaRAG com seu painel de administra
 
 ## Índice
 
-1. [Autenticação](#autenticação)
+1. [Autenticaçêo](#autenticaçêo)
 2. [Endpoints Públicos](#endpoints-públicos)
 3. [API Admin](#api-admin)
-4. [API V1 (Autenticação por API Key)](#api-v1-autenticação-por-api-key)
+4. [API V1 (Autenticaçêo por API Key)](#api-v1-autenticaçêo-por-api-key)
 5. [Formato de Resposta](#formato-de-resposta)
 6. [Códigos de Erro](#códigos-de-erro)
 7. [Limites de Taxa](#limites-de-taxa)
@@ -19,12 +19,12 @@ Referência completa da API para integrar o MegaRAG com seu painel de administra
 
 ---
 
-## Autenticação
+## Autenticaçêo
 
-O MegaRAG usa dois métodos de autenticação:
+O MegaRAG usa dois métodos de autenticaçêo:
 
-### 1. Sessão Admin (baseada em Cookie)
-Para acesso ao painel de administração. O login cria um cookie seguro HTTP-only.
+### 1. Sessêo Admin (baseada em Cookie)
+Para acesso ao painel de administraçêo. O login cria um cookie seguro HTTP-only.
 
 ```bash
 # Login
@@ -33,7 +33,7 @@ curl -X POST https://seu-dominio.com/api/admin/login \
   -d '{"email": "admin@exemplo.com", "password": "sua-senha"}' \
   -c cookies.txt
 
-# Usar sessão para requisições subsequentes
+# Usar sessêo para requisições subsequentes
 curl https://seu-dominio.com/api/admin/organizations \
   -b cookies.txt
 ```
@@ -50,7 +50,7 @@ curl https://seu-dominio.com/api/v1/documents \
 
 ## Endpoints Públicos
 
-### Verificação de Saúde
+### Verificaçêo de Saúde
 
 Verifica o status do sistema e a saúde dos serviços.
 
@@ -83,9 +83,9 @@ curl https://seu-dominio.com/api/health
 
 ## API Admin
 
-Todos os endpoints admin requerem autenticação de sessão (baseada em cookie).
+Todos os endpoints admin requerem autenticaçêo de sessêo (baseada em cookie).
 
-### Autenticação
+### Autenticaçêo
 
 #### Login
 
@@ -93,7 +93,7 @@ Todos os endpoints admin requerem autenticação de sessão (baseada em cookie).
 POST /api/admin/login
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
   "email": "admin@exemplo.com",
@@ -135,7 +135,7 @@ POST /api/admin/logout
 curl -X POST https://seu-dominio.com/api/admin/logout -b cookies.txt
 ```
 
-#### Verificar Sessão
+#### Verificar Sessêo
 
 ```http
 GET /api/admin/session
@@ -152,7 +152,7 @@ GET /api/admin/session
       "email": "admin@exemplo.com",
       "role": "owner",
       "org_id": "uuid",
-      "org_name": "Minha Organização"
+      "org_name": "Minha Organizaçêo"
     }
   }
 }
@@ -160,9 +160,9 @@ GET /api/admin/session
 
 ---
 
-### Gerenciamento de Organização
+### Gerenciamento de Organizaçêo
 
-#### Obter Organização
+#### Obter Organizaçêo
 
 ```http
 GET /api/admin/organizations
@@ -175,7 +175,7 @@ GET /api/admin/organizations
   "data": {
     "organizations": [{
       "id": "uuid",
-      "name": "Minha Organização",
+      "name": "Minha Organizaçêo",
       "slug": "minha-org",
       "has_gemini_key": true,
       "settings": {},
@@ -185,16 +185,16 @@ GET /api/admin/organizations
 }
 ```
 
-#### Criar Organização
+#### Criar Organizaçêo
 
 ```http
 POST /api/admin/organizations
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
-  "name": "Nova Organização",
+  "name": "Nova Organizaçêo",
   "slug": "nova-org",
   "admin_email": "admin@novaorg.com",
   "admin_password": "senha-segura",
@@ -202,13 +202,13 @@ POST /api/admin/organizations
 }
 ```
 
-#### Atualizar Organização
+#### Atualizar Organizaçêo
 
 ```http
 PATCH /api/admin/organizations/{orgId}
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
   "name": "Nome Atualizado",
@@ -283,7 +283,7 @@ GET /api/admin/organizations/{orgId}/usage
 ```
 
 **Parâmetros de Query:**
-| Parâmetro | Tipo | Padrão | Descrição |
+| Parâmetro | Tipo | Padrêo | Descriçêo |
 |-----------|------|--------|-----------|
 | period | string | month | `month`, `week`, ou `custom` |
 | start_date | string | - | Data ISO para período personalizado |
@@ -323,7 +323,7 @@ GET /api/admin/organizations/{orgId}/api-keys
       {
         "id": "uuid",
         "key_prefix": "mr_live_abc",
-        "name": "API Key de Produção",
+        "name": "API Key de Produçêo",
         "scopes": ["read", "write"],
         "last_used_at": "2025-12-21T00:45:00Z",
         "expires_at": null,
@@ -341,7 +341,7 @@ GET /api/admin/organizations/{orgId}/api-keys
 POST /api/admin/organizations/{orgId}/api-keys
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
   "name": "Nova API Key",
@@ -363,7 +363,7 @@ POST /api/admin/organizations/{orgId}/api-keys
       "scopes": ["read", "write"],
       "expires_at": "2025-03-21T00:00:00Z"
     },
-    "message": "API key criada. Armazene esta chave com segurança - ela não será mostrada novamente."
+    "message": "API key criada. Armazene esta chave com segurança - ela nêo será mostrada novamente."
   }
 }
 ```
@@ -393,7 +393,7 @@ GET /api/admin/organizations/{orgId}/entities
 ```
 
 **Parâmetros de Query:**
-| Parâmetro | Tipo | Padrão | Descrição |
+| Parâmetro | Tipo | Padrêo | Descriçêo |
 |-----------|------|--------|-----------|
 | page | number | 1 | Número da página |
 | limit | number | 50 | Itens por página (máx 100) |
@@ -408,7 +408,7 @@ GET /api/admin/organizations/{orgId}/entities
     "entities": [
       {
         "id": "uuid",
-        "name": "João Silva",
+        "name": "Joêo Silva",
         "entity_type": "PERSON",
         "description": "CEO da Acme Corp",
         "embedding": null,
@@ -439,7 +439,7 @@ curl "https://seu-dominio.com/api/admin/organizations/{orgId}/entities?type=PERS
   -b cookies.txt
 
 # Buscar por nome
-curl "https://seu-dominio.com/api/admin/organizations/{orgId}/entities?search=João" \
+curl "https://seu-dominio.com/api/admin/organizations/{orgId}/entities?search=Joêo" \
   -b cookies.txt
 ```
 
@@ -449,7 +449,7 @@ curl "https://seu-dominio.com/api/admin/organizations/{orgId}/entities?search=Jo
 DELETE /api/admin/organizations/{orgId}/entities
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
   "entity_ids": ["uuid-1", "uuid-2", "uuid-3"]
@@ -467,12 +467,12 @@ GET /api/admin/organizations/{orgId}/relations
 ```
 
 **Parâmetros de Query:**
-| Parâmetro | Tipo | Padrão | Descrição |
+| Parâmetro | Tipo | Padrêo | Descriçêo |
 |-----------|------|--------|-----------|
 | page | number | 1 | Número da página |
 | limit | number | 50 | Itens por página (máx 100) |
-| type | string | - | Filtrar por tipo de relação |
-| search | string | - | Buscar origem/destino/descrição |
+| type | string | - | Filtrar por tipo de relaçêo |
+| search | string | - | Buscar origem/destino/descriçêo |
 
 **Resposta:**
 ```json
@@ -482,10 +482,10 @@ GET /api/admin/organizations/{orgId}/relations
     "relations": [
       {
         "id": "uuid",
-        "source_entity": "João Silva",
+        "source_entity": "Joêo Silva",
         "target_entity": "Acme Corp",
         "relation_type": "TRABALHA_EM",
-        "description": "João Silva é o CEO da Acme Corp",
+        "description": "Joêo Silva é o CEO da Acme Corp",
         "source_chunk_ids": ["chunk-1"],
         "workspace": "org-id",
         "created_at": "2025-12-20T15:00:00Z"
@@ -508,7 +508,7 @@ GET /api/admin/organizations/{orgId}/relations
 DELETE /api/admin/organizations/{orgId}/relations
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
   "relation_ids": ["uuid-1", "uuid-2"]
@@ -519,14 +519,14 @@ DELETE /api/admin/organizations/{orgId}/relations
 
 ### Grafo de Conhecimento
 
-Obtém dados de visualização do grafo (nós e arestas).
+Obtém dados de visualizaçêo do grafo (nós e arestas).
 
 ```http
 GET /api/admin/organizations/{orgId}/knowledge-graph
 ```
 
 **Parâmetros de Query:**
-| Parâmetro | Tipo | Padrão | Descrição |
+| Parâmetro | Tipo | Padrêo | Descriçêo |
 |-----------|------|--------|-----------|
 | limit | number | 100 | Máx de nós a retornar (máx 500) |
 | entity_type | string | - | Filtrar por tipo de entidade |
@@ -540,7 +540,7 @@ GET /api/admin/organizations/{orgId}/knowledge-graph
     "nodes": [
       {
         "id": "uuid-1",
-        "name": "João Silva",
+        "name": "Joêo Silva",
         "type": "PERSON",
         "description": "CEO"
       },
@@ -587,9 +587,9 @@ curl "https://seu-dominio.com/api/admin/organizations/{orgId}/knowledge-graph?en
 
 ---
 
-## API V1 (Autenticação por API Key)
+## API V1 (Autenticaçêo por API Key)
 
-Endpoints de API de produção para acesso programático. Todos os endpoints requerem autenticação por API key.
+Endpoints de API de produçêo para acesso programático. Todos os endpoints requerem autenticaçêo por API key.
 
 ### Documentos
 
@@ -602,7 +602,7 @@ Authorization: Bearer {api_key}
 ```
 
 **Dados do Form:**
-| Campo | Tipo | Obrigatório | Descrição |
+| Campo | Tipo | Obrigatório | Descriçêo |
 |-------|------|-------------|-----------|
 | file | File | Sim | Arquivo do documento para upload |
 
@@ -648,7 +648,7 @@ Authorization: Bearer {api_key}
 ```
 
 **Parâmetros de Query:**
-| Parâmetro | Tipo | Padrão | Descrição |
+| Parâmetro | Tipo | Padrêo | Descriçêo |
 |-----------|------|--------|-----------|
 | page | number | 1 | Número da página |
 | limit | number | 50 | Itens por página (máx 100) |
@@ -738,7 +738,7 @@ Authorization: Bearer {api_key}
 
 ### Query RAG
 
-Executa uma query RAG contra sua coleção de documentos.
+Executa uma query RAG contra sua coleçêo de documentos.
 
 ```http
 POST /api/v1/query
@@ -746,10 +746,10 @@ Authorization: Bearer {api_key}
 Content-Type: application/json
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
-  "query": "Quais são os principais geradores de receita mencionados nos relatórios?",
+  "query": "Quais sêo os principais geradores de receita mencionados nos relatórios?",
   "mode": "mix",
   "top_k": 10,
   "system_prompt": "Você é um assistente de análise financeira.",
@@ -758,16 +758,16 @@ Content-Type: application/json
 ```
 
 **Parâmetros:**
-| Campo | Tipo | Obrigatório | Padrão | Descrição |
+| Campo | Tipo | Obrigatório | Padrêo | Descriçêo |
 |-------|------|-------------|--------|-----------|
 | query | string | Sim | - | A pergunta a ser respondida |
-| mode | string | Não | mix | Modo de query (veja abaixo) |
-| top_k | number | Não | 10 | Número de resultados (1-50) |
-| system_prompt | string | Não | - | Prompt de sistema personalizado |
-| model | string | Não | gemini-2.5-flash | Modelo LLM a usar |
+| mode | string | Nêo | mix | Modo de query (veja abaixo) |
+| top_k | number | Nêo | 10 | Número de resultados (1-50) |
+| system_prompt | string | Nêo | - | Prompt de sistema personalizado |
+| model | string | Nêo | gemini-2.5-flash | Modelo LLM a usar |
 
 **Modos de Query:**
-| Modo | Descrição |
+| Modo | Descriçêo |
 |------|-----------|
 | naive | Busca vetorial apenas em chunks |
 | local | Busca entidades, obtém chunks relacionados |
@@ -780,7 +780,7 @@ Content-Type: application/json
 {
   "success": true,
   "data": {
-    "response": "Com base nos documentos, os principais geradores de receita são...",
+    "response": "Com base nos documentos, os principais geradores de receita sêo...",
     "sources": [
       {
         "document_id": "uuid",
@@ -815,7 +815,7 @@ curl -X POST https://seu-dominio.com/api/v1/query \
   -H "Authorization: Bearer mr_live_xxxx" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "Quais são as principais descobertas?",
+    "query": "Quais sêo as principais descobertas?",
     "mode": "mix",
     "top_k": 5
   }'
@@ -825,7 +825,7 @@ curl -X POST https://seu-dominio.com/api/v1/query \
 
 ### Sessões de Chat
 
-#### Criar Sessão de Chat
+#### Criar Sessêo de Chat
 
 ```http
 POST /api/v1/chat
@@ -833,7 +833,7 @@ Authorization: Bearer {api_key}
 Content-Type: application/json
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
   "title": "Chat de Análise Financeira",
@@ -863,19 +863,19 @@ Authorization: Bearer {api_key}
 ```
 
 **Parâmetros de Query:**
-| Parâmetro | Tipo | Padrão | Descrição |
+| Parâmetro | Tipo | Padrêo | Descriçêo |
 |-----------|------|--------|-----------|
 | page | number | 1 | Número da página |
 | limit | number | 20 | Itens por página (máx 50) |
 
-#### Obter Sessão de Chat
+#### Obter Sessêo de Chat
 
 ```http
 GET /api/v1/chat/{sessionId}
 Authorization: Bearer {api_key}
 ```
 
-#### Deletar Sessão de Chat
+#### Deletar Sessêo de Chat
 
 ```http
 DELETE /api/v1/chat/{sessionId}
@@ -890,7 +890,7 @@ Authorization: Bearer {api_key}
 Content-Type: application/json
 ```
 
-**Corpo da Requisição:**
+**Corpo da Requisiçêo:**
 ```json
 {
   "message": "Resuma o desempenho financeiro do Q4",
@@ -964,21 +964,21 @@ Todas as respostas da API seguem um formato consistente:
 
 ## Códigos de Erro
 
-| Código | Status HTTP | Descrição |
+| Código | Status HTTP | Descriçêo |
 |--------|-------------|-----------|
-| INVALID_REQUEST | 400 | Parâmetros de requisição inválidos |
-| UNAUTHORIZED | 401 | Autenticação ausente ou inválida |
+| INVALID_REQUEST | 400 | Parâmetros de requisiçêo inválidos |
+| UNAUTHORIZED | 401 | Autenticaçêo ausente ou inválida |
 | FORBIDDEN | 403 | Permissões insuficientes |
-| NOT_FOUND | 404 | Recurso não encontrado |
+| NOT_FOUND | 404 | Recurso nêo encontrado |
 | RATE_LIMIT_EXCEEDED | 429 | Muitas requisições |
-| GEMINI_KEY_MISSING | 400 | Chave Gemini da organização não configurada |
+| GEMINI_KEY_MISSING | 400 | Chave Gemini da organizaçêo nêo configurada |
 | SERVER_ERROR | 500 | Erro interno do servidor |
 
 ---
 
 ## Limites de Taxa
 
-Limites de taxa são aplicados por organização:
+Limites de taxa sêo aplicados por organizaçêo:
 
 | Tier | Requisições API/min | Uploads/hora | Requisições Query/min |
 |------|---------------------|--------------|----------------------|
@@ -986,7 +986,7 @@ Limites de taxa são aplicados por organização:
 | Pro | 300 | 100 | 100 |
 | Enterprise | Ilimitado | Ilimitado | Ilimitado |
 
-Headers de limite de taxa são incluídos nas respostas:
+Headers de limite de taxa sêo incluídos nas respostas:
 ```
 X-RateLimit-Limit: 60
 X-RateLimit-Remaining: 45
@@ -1038,7 +1038,7 @@ async function query(question: string, mode = 'mix') {
 }
 
 // Uso
-const result = await query('Quais são os principais tópicos nos meus documentos?');
+const result = await query('Quais sêo os principais tópicos nos meus documentos?');
 console.log(result.data.response);
 ```
 
@@ -1079,7 +1079,7 @@ def query(question: str, mode: str = 'mix'):
     return response.json()
 
 # Uso
-result = query('Quais são os principais tópicos nos meus documentos?')
+result = query('Quais sêo os principais tópicos nos meus documentos?')
 print(result['data']['response'])
 ```
 
@@ -1105,7 +1105,7 @@ curl -X POST "$MEGARAG_URL/api/v1/query" \
   -H "Content-Type: application/json" \
   -d '{"query": "Resuma os documentos", "mode": "mix"}'
 
-# Criar sessão de chat
+# Criar sessêo de chat
 curl -X POST "$MEGARAG_URL/api/v1/chat" \
   -H "Authorization: Bearer $MEGARAG_API_KEY" \
   -H "Content-Type: application/json" \
@@ -1120,12 +1120,12 @@ curl -X POST "$MEGARAG_URL/api/v1/chat/{session_id}/messages" \
 
 ---
 
-## Guia de Integração do Painel Admin
+## Guia de Integraçêo do Painel Admin
 
-### Passo 1: Criar Organização & Obter API Key
+### Passo 1: Criar Organizaçêo & Obter API Key
 
 ```bash
-# 1. Criar organização (endpoint público)
+# 1. Criar organizaçêo (endpoint público)
 curl -X POST https://seu-dominio.com/api/admin/organizations \
   -H "Content-Type: application/json" \
   -d '{
@@ -1136,7 +1136,7 @@ curl -X POST https://seu-dominio.com/api/admin/organizations \
     "gemini_api_key": "sua-chave-gemini"
   }'
 
-# 2. Login para obter sessão
+# 2. Login para obter sessêo
 curl -X POST https://seu-dominio.com/api/admin/login \
   -H "Content-Type: application/json" \
   -d '{"email": "admin@minhaempresa.com", "password": "senha-segura"}' \
@@ -1145,7 +1145,7 @@ curl -X POST https://seu-dominio.com/api/admin/login \
 # 3. Criar API key para acesso programático
 curl -X POST "https://seu-dominio.com/api/admin/organizations/{orgId}/api-keys" \
   -H "Content-Type: application/json" \
-  -d '{"name": "Chave de Produção", "scopes": ["read", "write"]}' \
+  -d '{"name": "Chave de Produçêo", "scopes": ["read", "write"]}' \
   -b cookies.txt
 ```
 
@@ -1168,7 +1168,7 @@ async function fetchDashboard(orgId: string) {
 }
 ```
 
-### Passo 3: Visualização do Grafo de Conhecimento
+### Passo 3: Visualizaçêo do Grafo de Conhecimento
 
 ```javascript
 // Buscar dados do grafo para D3.js / vis.js / cytoscape
@@ -1184,7 +1184,7 @@ async function fetchKnowledgeGraph(orgId: string, options = {}) {
   );
   const { data } = await response.json();
 
-  // Transformar para biblioteca de visualização
+  // Transformar para biblioteca de visualizaçêo
   return {
     nodes: data.nodes.map(n => ({
       id: n.id,
@@ -1218,6 +1218,6 @@ Configure webhooks para receber notificações em tempo real:
 
 ## Suporte
 
-- **Documentação:** https://seu-dominio.com/docs
+- **Documentaçêo:** https://seu-dominio.com/docs
 - **Status da API:** https://seu-dominio.com/api/health
 - **Email de Suporte:** suporte@seu-dominio.com

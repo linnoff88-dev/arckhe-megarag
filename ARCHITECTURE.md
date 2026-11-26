@@ -1,12 +1,12 @@
 # Guia de Arquitetura MegaRAG
 
-> Um sistema abrangente de RAG (Geração Aumentada por Recuperação) Multimodal construído com Next.js, Supabase e Google Gemini AI.
+> Um sistema abrangente de RAG (Geraçêo Aumentada por Recuperaçêo) Multimodal construído com Next.js, Supabase e Google Gemini AI.
 
 ---
 
 ## Índice
 
-1. [Visão Geral do Sistema](#visão-geral-do-sistema)
+1. [Visêo Geral do Sistema](#visêo-geral-do-sistema)
 2. [Arquitetura de Alto Nível](#arquitetura-de-alto-nível)
 3. [Fases de Desenvolvimento](#fases-de-desenvolvimento)
 4. [Stack Tecnológica](#stack-tecnológica)
@@ -20,7 +20,7 @@
 
 ---
 
-## Visão Geral do Sistema
+## Visêo Geral do Sistema
 
 ```
 ╔═══════════════════════════════════════════════════════════════════════════════╗
@@ -30,7 +30,7 @@
 ║   │                    Plataforma RAG Multi-Modal                           │ ║
 ║   │                                                                          │ ║
 ║   │  • Upload de QUALQUER tipo de arquivo (PDF, DOCX, MP4, MP3, Imagens)   │ ║
-║   │  • Extração e compreensão automática de conteúdo                        │ ║
+║   │  • Extraçêo e compreensêo automática de conteúdo                        │ ║
 ║   │  • Grafo de Conhecimento com entidades e relacionamentos                │ ║
 ║   │  • 5 Modos de Query: naive, local, global, hybrid, mix                 │ ║
 ║   │  • Interface de chat com citações de fonte                              │ ║
@@ -88,7 +88,7 @@
 │                                       │                                          │
 │                                       ▼                                          │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────────────────────┐  │
-│  │   Chunking  │  │  Embedding  │  │         Extração de Entidades           │  │
+│  │   Chunking  │  │  Embedding  │  │         Extraçêo de Entidades           │  │
 │  │             │  │   Gerador   │  │                                          │  │
 │  │ 800 tokens  │→│ text-embed  │→│  Gemini → Entidades + Relações           │  │
 │  │ 100 overlap │  │   ing-004   │  │  → Dedup → Embeddings → Armazenar       │  │
@@ -105,10 +105,10 @@
 │  │                              │    │                               │           │
 │  │  ┌─────────┐  ┌─────────┐   │    │  ┌─────────────────────────┐  │           │
 │  │  │PostgreSQL│  │ Storage │   │    │  │  gemini-2.0-flash       │  │           │
-│  │  │+pgvector │  │ Bucket  │   │    │  │  • Geração de Conteúdo  │  │           │
-│  │  │         │  │         │   │    │  │  • Visão (Imagens)       │  │           │
-│  │  │• docs   │  │• arquivos│   │    │  │  • Compreensão de Vídeo │  │           │
-│  │  │• chunks │  │• imagens │   │    │  │  • Transcrição de Áudio │  │           │
+│  │  │+pgvector │  │ Bucket  │   │    │  │  • Geraçêo de Conteúdo  │  │           │
+│  │  │         │  │         │   │    │  │  • Visêo (Imagens)       │  │           │
+│  │  │• docs   │  │• arquivos│   │    │  │  • Compreensêo de Vídeo │  │           │
+│  │  │• chunks │  │• imagens │   │    │  │  • Transcriçêo de Áudio │  │           │
 │  │  │• entities│ │• vídeos  │   │    │  │                          │  │           │
 │  │  │• relations││• áudio   │   │    │  ├─────────────────────────┤  │           │
 │  │  └─────────┘  └─────────┘   │    │  │  text-embedding-004      │  │           │
@@ -142,21 +142,21 @@
        │                      │                      │                      │
        ▼                      ▼                      ▼                      ▼
   • PostgreSQL           • Next.js 14           • Drag-drop           • Chunking tokens
-  • extensão pgvector    • TypeScript           • Preview arquivo     • Aware de sentença
+  • extensêo pgvector    • TypeScript           • Preview arquivo     • Aware de sentença
   • Bucket storage       • Tailwind CSS         • API Upload          • Embeddings
   • Funções RPC          • shadcn/ui            • Lista docs          • Rastreio status
 
      FASE 5                FASE 6                FASE 7                FASE 8
   ┌───────────┐          ┌───────────┐          ┌───────────┐          ┌───────────┐
-  │ PROCESS.  │          │  VÍDEO &  │          │ EXTRAÇÃO  │          │  SISTEMA  │
+  │ PROCESS.  │          │  VÍDEO &  │          │ EXTRAÇêO  │          │  SISTEMA  │
   │ DOCUMENTO │   ──▶    │   ÁUDIO   │   ──▶    │ ENTIDADES │   ──▶    │   QUERY   │
   │(PDF/DOCX) │          │PROCESSAM. │          │   & KG    │          │    RAG    │
   └───────────┘          └───────────┘          └───────────┘          └───────────┘
        │                      │                      │                      │
        ▼                      ▼                      ▼                      ▼
   • Serviço Docling      • Gemini File API     • 8 tipos entidade     • 5 modos query
-  • Extração tabelas     • Análise vídeo       • Tipos de relação     • Busca vetorial
-  • Extração imagens     • Transcrição áudio   • Deduplicação         • Build contexto
+  • Extraçêo tabelas     • Análise vídeo       • Tipos de relaçêo     • Busca vetorial
+  • Extraçêo imagens     • Transcriçêo áudio   • Deduplicaçêo         • Build contexto
   • Descrever conteúdo   • Chunks timestamped  • Embeddings KG        • Citações
 
      FASE 9                FASE 10               FASE 11
@@ -170,7 +170,7 @@
   • UI Chat              • Modo escuro          • Uploads em massa
   • Seletor de modo      • Error boundary       • Busca Cmd+K
   • Refs de fonte        • Estados loading      • Filtros docs
-  • Gestão sessão        • Cache LLM            • Renomear chat
+  • Gestêo sessêo        • Cache LLM            • Renomear chat
                          • Streaming SSE        • Desfazer delete
 
 ═══════════════════════════════════════════════════════════════════════════════════
@@ -273,7 +273,7 @@
     │                   │                        │           ▼            │
     │                   │                        │    ┌─────────────┐     │
     │                   │                        │    │  ENTIDADES  │     │
-    │                   │                        │    │  Extração   │     │
+    │                   │                        │    │  Extraçêo   │     │
     │                   │                        │    │ + Relações  │     │
     │                   │                        │    └──────┬──────┘     │
     │                   │                        │           │            │
@@ -310,7 +310,7 @@ DOCUMENTOS (PDF, DOCX, PPTX, XLSX)
 
 IMAGENS (JPG, PNG, GIF, WebP)
 ─────────────────────────────
-    Arquivo ──▶ Gemini Vision ──▶ Gerar Descrição ──▶ Embeddings ──▶ Armazenar
+    Arquivo ──▶ Gemini Vision ──▶ Gerar Descriçêo ──▶ Embeddings ──▶ Armazenar
                                   "Descreva esta imagem
                                    para busca semântica"
 
@@ -318,7 +318,7 @@ VÍDEO (MP4, WebM, MOV, AVI)
 ───────────────────────────
     Arquivo ──▶ Upload Gemini ──▶ Aguardar Processam. ──▶ Analisar Vídeo ──▶ Armazenar
                 File API            (polling)              │
-                                                          ├── Chunk visão geral
+                                                          ├── Chunk visêo geral
                                                           ├── Chunks momentos-chave
                                                           └── Chunks segmentos 30s
 
@@ -453,7 +453,7 @@ search_relations(query_embedding, match_threshold, match_count)
 │                           SISTEMA DE QUERY RAG                                    │
 └──────────────────────────────────────────────────────────────────────────────────┘
 
-QUERY DO USUÁRIO: "Qual é a relação entre Google e IA?"
+QUERY DO USUÁRIO: "Qual é a relaçêo entre Google e IA?"
                                     │
                                     ▼
                           ┌─────────────────┐
@@ -495,7 +495,7 @@ MODO LOCAL
                                                    ▼
                                             Chunks Relacionados ──▶ Contexto
 
-    • Recuperação centrada em entidades
+    • Recuperaçêo centrada em entidades
     • Melhor para: "Fale sobre [Pessoa/Empresa/Local]"
 
 
@@ -524,10 +524,10 @@ MODO HYBRID
                                           Deduplicar & Mesclar ──▶ Contexto
 
     • Combina local + global
-    • Melhor para: Queries complexas precisando de contexto de entidade e relação
+    • Melhor para: Queries complexas precisando de contexto de entidade e relaçêo
 
 
-MODO MIX (PADRÃO)
+MODO MIX (PADRêO)
 ─────────────────
     Embedding Query ──┬──▶ search_chunks()    ──▶ Chunks
                       │
@@ -541,7 +541,7 @@ MODO MIX (PADRÃO)
     • Melhor para: Perguntas complexas requerendo contexto abrangente
 
 ═══════════════════════════════════════════════════════════════════════════════════
-                            GERAÇÃO DE RESPOSTA
+                            GERAÇêO DE RESPOSTA
 ═══════════════════════════════════════════════════════════════════════════════════
 
     Contexto + Query ──▶ Gemini 2.0 Flash ──▶ Resposta com citações [Fonte N]
@@ -580,7 +580,7 @@ src/components/
 │   │                           # • Funcionalidade cancelar/retry
 │   │                           # • Barra resumo com stats
 │   │
-├── DocumentList.tsx            # Gestão documentos com:
+├── DocumentList.tsx            # Gestêo documentos com:
 │   │                           # • Barra de busca
 │   │                           # • Filtros de status (Todos/Pronto/Processando/Falhou)
 │   │                           # • Checkboxes multi-select
@@ -595,24 +595,24 @@ src/components/
 │   │
 ├── ChatMessage.tsx             # Display de mensagem com:
 │   │                           # • Avatares usuário/assistente
-│   │                           # • Renderização Markdown
-│   │                           # • Botão copiar (hover)
+│   │                           # • Renderizaçêo Markdown
+│   │                           # • Botêo copiar (hover)
 │   │                           # • Badges de fonte inline
 │   │
 ├── ChatHistory.tsx             # Sidebar de sessões com:
 │   │                           # • Lista de sessões
 │   │                           # • Renomear inline (clique lápis)
-│   │                           # • Botão deletar
+│   │                           # • Botêo deletar
 │   │                           # • Timestamps relativos
 │   │
 ├── CommandPalette.tsx          # Busca global (Cmd+K):
 │   │                           # • Buscar documentos
 │   │                           # • Buscar entidades
-│   │                           # • Navegação rápida
-│   │                           # • Navegação por teclado
+│   │                           # • Navegaçêo rápida
+│   │                           # • Navegaçêo por teclado
 │   │
 ├── SourceReferences.tsx        # Painel de fontes expansível
-├── DataExplorer.tsx            # Explorador entidade/relação
+├── DataExplorer.tsx            # Explorador entidade/relaçêo
 ├── ThemeProvider.tsx           # Contexto modo escuro
 ├── ThemeToggle.tsx             # Dropdown alternador de tema
 ├── ErrorBoundary.tsx           # Tratamento de erro com retry
@@ -633,7 +633,7 @@ src/lib/
 │   │                          # • generateContent()
 │   │                          # • uploadFileToGemini()
 │   │                          # • generateContentWithFile()
-│   ├── embeddings.ts          # Geração de embedding
+│   ├── embeddings.ts          # Geraçêo de embedding
 │   │                          # • generateEmbedding()
 │   │                          # • generateEmbeddingsBatch()
 │   ├── cache.ts               # Cache de resposta LLM
@@ -649,15 +649,15 @@ src/lib/
 │   └── audio-processor.ts     # Áudio → Gemini File API
 │
 ├── rag/
-│   ├── retriever.ts           # Recuperação multi-modo
+│   ├── retriever.ts           # Recuperaçêo multi-modo
 │   │                          # • retrieve(query, mode, workspace, topK)
 │   │                          # • searchChunks/Entities/Relations
 │   ├── response-generator.ts  # Contexto → Gemini → Resposta
 │   └── index.ts               # Exportações do módulo
 │
 └── auth/
-    ├── admin-auth.ts          # Gestão sessão admin
-    ├── api-auth.ts            # Validação API key
+    ├── admin-auth.ts          # Gestêo sessêo admin
+    ├── api-auth.ts            # Validaçêo API key
     └── context.ts             # Utilitários contexto auth
 ```
 
@@ -707,7 +707,7 @@ POST   /api/query               Executar query RAG
        Body: { query, mode?, workspace?, top_k? }
        Retorna: { response, sources[], entities[] }
 
-GET    /api/query               Documentação da API
+GET    /api/query               Documentaçêo da API
 
 
 CHAT
@@ -716,18 +716,18 @@ GET    /api/chat                Listar sessões de chat
        Query: ?limit=20
        Retorna: { sessions[] }
 
-POST   /api/chat                Criar nova sessão
+POST   /api/chat                Criar nova sessêo
        Body: { title?, system_prompt?, model? }
        Retorna: { id, title, ... }
 
-GET    /api/chat/[sessionId]    Obter sessão com mensagens
+GET    /api/chat/[sessionId]    Obter sessêo com mensagens
        Retorna: { session, messages[] }
 
-PATCH  /api/chat/[sessionId]    Atualizar sessão
+PATCH  /api/chat/[sessionId]    Atualizar sessêo
        Body: { title?, system_prompt?, model? }
        Retorna: { success: true }
 
-DELETE /api/chat/[sessionId]    Deletar sessão
+DELETE /api/chat/[sessionId]    Deletar sessêo
        Retorna: { success: true }
 
 POST   /api/chat/[sessionId]/messages  Enviar mensagem
@@ -744,7 +744,7 @@ GET    /api/search              Busca global
 
 SAÚDE
 ─────
-GET    /api/health              Verificação de saúde do sistema
+GET    /api/health              Verificaçêo de saúde do sistema
        Retorna: { status: 'ok', timestamp }
 
 
@@ -766,7 +766,7 @@ Header: X-API-Key: <chave>
 ═══════════════════════════════════════════════════════════════════════════════════
 
 ┌───────────────────────────────────────────────────────────────────────────────┐
-│                              SETUP DE PRODUÇÃO                                 │
+│                              SETUP DE PRODUÇêO                                 │
 └───────────────────────────────────────────────────────────────────────────────┘
 
                               ┌─────────────────┐
@@ -779,7 +779,7 @@ Header: X-API-Key: <chave>
 ┌───────────────────────────────────────────────────────────────────────────────┐
 │                                VERCEL                                          │
 │  ┌─────────────────────────────────────────────────────────────────────────┐  │
-│  │                      Aplicação Next.js                                   │  │
+│  │                      Aplicaçêo Next.js                                   │  │
 │  │                                                                          │  │
 │  │  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐                 │  │
 │  │  │   Páginas   │    │     API     │    │   Assets    │                 │  │
@@ -858,7 +858,7 @@ naive   → Apenas busca vetorial             (fatos simples)
 local   → Busca centrada em entidade        (sobre X)
 global  → Travessia de relacionamentos      (X se relaciona com Y)
 hybrid  → local + global                    (balanceado)
-mix     → chunks + entidades + relações     (abrangente, PADRÃO)
+mix     → chunks + entidades + relações     (abrangente, PADRêO)
 
 
 TIPOS DE ENTIDADE
@@ -892,5 +892,5 @@ megarag/
 
 ---
 
-*Última atualização: 22-12-2025*
-*Versão: 1.0 (Todas as 10 fases completas + melhorias)*
+*Última atualizaçêo: 22-12-2025*
+*Versêo: 1.0 (Todas as 10 fases completas + melhorias)*
