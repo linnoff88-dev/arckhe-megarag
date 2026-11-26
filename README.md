@@ -848,7 +848,7 @@ Isso imprime seu diretêÂ³rio atual. VocêÂª deve ver algo como:
 "Clonar" significa baixar uma cêÂ³pia do cêÂ³digo do GitHub.
 
 ```bash
-git clone https://github.com/inematds/MegaRAG.git
+git clone https://github.com/linnoff88-dev/MegaRAG.git
 ```
 
 **O que vocêÂª deve ver:**
@@ -1908,7 +1908,7 @@ Se nenhuma dessas soluêÂ§êÂµes funcionar:
    - Dashboard ê¢â â Logs ê¢â â Postgres Logs
 
 3. **Abra uma issue no GitHub:**
-   - VêÂ¡ para [github.com/inematds/MegaRAG/issues](https://github.com/inematds/MegaRAG/issues)
+   - VêÂ¡ para [github.com/linnoff88-dev/MegaRAG/issues](https://github.com/linnoff88-dev/MegaRAG/issues)
    - Inclua: mensagem de erro, passos para reproduzir, seu ambiente
 
 ---
@@ -1956,7 +1956,7 @@ Vercel êÂ© a empresa que faz o Next.js, entêÂ£o o deploy êÂ© perf
 
 Ou use este botêÂ£o:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/inematds/MegaRAG)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/linnoff88-dev/MegaRAG)
 
 ---
 
@@ -2048,9 +2048,9 @@ LicenêÂ§a MIT - Use este cêÂ³digo como quiser!
 
 <div align="center">
 
-**Precisa de Ajuda?** Abra uma issue no [GitHub](https://github.com/inematds/MegaRAG/issues)
+**Precisa de Ajuda?** Abra uma issue no [GitHub](https://github.com/linnoff88-dev/MegaRAG/issues)
 
-Feito com ê¢ÂÂ¤ê¯Â¸Â por [INEMAT](https://github.com/inematds)
+Feito com ê¢ÂÂ¤ê¯Â¸Â por [ARCKHÉT](https://github.com/linnoff88-dev)
 
 </div>
 
