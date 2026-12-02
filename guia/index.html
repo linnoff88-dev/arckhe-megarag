@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arckhe-MegaRAG — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-MegaRAG/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>arckhe-MegaRAG</h1><p>### Converse com Seus Arquivos Usando IA</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-MegaRAG/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-MegaRAG/guia/">Guia</a></div>
+<div class="wrap">
+<p><a href="capa/capa.png">![arckhe-MegaRAG — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-MegaRAG/)</p>
+<p><div align="center"></p>
+<h1>MegaRAG</h1>
+<h3>Converse com Seus Arquivos Usando IA</h3>
+<p>Faça upload de qualquer documento, vídeo ou imagem. Faça perguntas. Receba respostas com fontes.</p>
+<p></div></p>
+<p>---</p>
+<h2>Índice</h2>
+<p>1. <a href="#-entendendo-rag-o-que-é-isso">Entendendo RAG: O Que É Isso?</a></p>
+<p>2. <a href="#-a-tecnologia-como-funciona">A Tecnologia: Como Funciona?</a></p>
+<p>3. <a href="#-pré-requisitos-o-que-você-precisa-antes-de-começar">Pré-requisitos: O Que Você Precisa Antes de Começar</a></p>
+<p>4. <a href="#-guia-de-configuração-passo-a-passo">Guia de Configuração Passo a Passo</a></p>
+<p>5. <a href="#-usando-a-aplicação">Usando a Aplicação</a></p>
+<p>6. <a href="#-entendendo-o-código">Entendendo o Código</a></p>
+<p>7. <a href="#-guia-de-solução-de-problemas">Guia de Solução de Problemas</a></p>
+<p>8. <a href="#-deploy-em-produção">Deploy em Produção</a></p>
+<p>9. <a href="#-recursos-adicionais">Recursos Adicionais</a></p>
+<p>---</p>
+<h1>🤔 Entendendo RAG: O Que É Isso?</h1>
+<h2>O Problema Que Estamos Resolvendo</h2>
+<p>Digamos que você trabalha em uma empresa com milhares de documentos: contratos, atas de reunião, relatórios, vídeos de treinamento e mais. Um dia, alguém pergunta:</p>
+<p>> "O que combinamos no contrato Smith sobre prazos de entrega?"</p>
+<p><strong>Sem um sistema RAG</strong>, você precisaria:</p>
+<p>1. Lembrar em qual pasta está o contrato Smith</p>
+<p>2. Abrir o documento</p>
+<p>3. Procurar manualmente pelas páginas para encontrar a seção de entrega</p>
+<p>4. Ler e entender o que encontrou</p>
+<p>5. Formular uma resposta</p>
+<p>Isso pode levar de 5 a 30 minutos. E se você receber 50 perguntas assim por dia?</p>
+<p><strong>Com um sistema RAG como o MegaRAG</strong>, você:</p>
+<p>1. Digita sua pergunta</p>
+<p>2. Recebe uma resposta em segundos, com a fonte exata destacada</p>
+<h2>O Que Significa &quot;RAG&quot;?</h2>
+<p><strong>R</strong>etrieval-<strong>A</strong>ugmented <strong>G</strong>eneration (Geração Aumentada por Recuperação)</p>
+<p>Vamos detalhar:</p>
+<ul>
+<li><strong>Retrieval (Recuperação)</strong>: Encontrar informações relevantes nos seus documentos</li>
+<li><strong>Augmented (Aumentada)</strong>: O conhecimento da IA é "aumentado" (aprimorado) com seus documentos específicos</li>
+<li><strong>Generation (Geração)</strong>: A IA gera uma resposta em linguagem natural</li>
+</ul>
+<h2>Como o RAG Funciona: Uma Analogia Simples</h2>
+<p>Pense no RAG como um bibliotecário muito inteligente:</p>
+<pre>
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                     │
+│   IA TRADICIONAL (como ChatGPT sozinho)                                             │
+│   ═════════════════════════════════════                                             │
+│                                                                                     │
+│   Você: &quot;O que está no contrato Smith?&quot;                                             │
+│   IA: &quot;Não tenho acesso aos seus documentos. Só posso usar meu conhecimento geral.&quot; │
+│                                                                                     │
+│   A IA é inteligente, mas ela não leu SEUS documentos.                              │
+│                                                                                     │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                     │
+│   SISTEMA RAG (IA + Seus Documentos)                                                │
+│   ══════════════════════════════════                                                │
+│                                                                                     │
+│   Você: &quot;O que está no contrato Smith?&quot;                                             │
+│                                                                                     │
+│   RAG Passo 1 (Recuperação):                                                        │
+│   &quot;Deixe-me buscar nos seus documentos algo sobre &#x27;contrato Smith&#x27;...&quot;              │
+│   → Encontrado: Seção 4.2 do smith_contrato.pdf menciona prazos de entrega          │
+│                                                                                     │
+│   RAG Passo 2 (Geração Aumentada):                                                  │
+│   &quot;Baseado na Seção 4.2 do seu contrato Smith, o prazo de entrega é...&quot;             │
+│                                                                                     │
+│   Agora a IA pode responder perguntas sobre SEUS documentos específicos!            │
+│                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────┘
+</pre>
+<h2>O Pipeline RAG: Passo a Passo</h2>
+<p>Aqui está exatamente o que acontece quando você usa o MegaRAG:</p>
+<h3>Fase 1: Upload e Processamento de Documentos</h3>
+<pre>
+Passo 1: UPLOAD
+═══════════════
+Você arrasta um PDF para o app.
+
+    📄 relatorio_trimestral.pdf
+         │
+         ▼
+    ┌─────────────────┐
+    │  MegaRAG        │
+    │  recebe arquivo │
+    └─────────────────┘
+
+
+Passo 2: ARMAZENAR O ARQUIVO
+════════════════════════════
+O arquivo original é salvo no Supabase Storage (como Google Drive, mas para nosso app).
+
+    📄 relatorio_trimestral.pdf
+         │
+         ▼
+    ┌──────────────────────────────────┐
+    │  Supabase Storage                │
+    │  ════════════════                │
+    │                                  │
+    │  📁 documents/                   │
+    │     └── relatorio_trimestral.pdf │
+    │                                  │
+    │  (Arquivo salvo com segurança)   │
+    └──────────────────────────────────┘
+
+
+Passo 3: EXTRAIR CONTEÚDO
+═════════════════════════
+A IA lê o arquivo e extrai todo o conteúdo.
+
+    Para um PDF, isso significa:
+    • Todo texto de cada página
+    • Tabelas convertidas em texto estruturado
+    • Descrições de imagens e gráficos
+
+    📄 relatorio_trimestral.pdf
+         │
+         ▼
+    ┌────────────────────────────────┐
+    │  Google Gemini AI              │
+    │  ═════════════════             │
+    │                                │
+    │  &quot;Vejo que este PDF tem 15     │
+    │   páginas. Página 1 é a capa...│
+    │   Página 4 tem tabela de       │
+    │   receita...&quot;                  │
+    │                                │
+    │  SAÍDA: Todo texto extraído    │
+    └────────────────────────────────┘
+
+
+Passo 4: DIVIDIR O CONTEÚDO EM CHUNKS
+═════════════════════════════════════
+O texto extraído é dividido em pedaços menores chamados &quot;chunks&quot;.
+
+    Por que chunks?
+    • Modelos de IA têm limites de quanto texto podem processar de uma vez
+    • Pedaços menores são mais fáceis de pesquisar
+    • Recuperamos apenas os chunks RELEVANTES, não o documento inteiro
+
+    Texto Completo do Documento (10.000 palavras)
+         │
+         ▼
+    ┌──────────────────────────────────────────────┐
+    │  Processo de Chunking                        │
+    │  ════════════════════                        │
+    │                                              │
+    │  Dividido em pedaços de ~800 palavras        │
+    │  com sobreposição                            │
+    │                                              │
+    │  Chunk 1: &quot;Relatório Q3 2024. Resumo         │
+    │            Executivo: Receita cresceu 15%...&quot;│
+    │                                              │
+    │  Chunk 2: &quot;...continuação do anterior.       │
+    │            O mercado norte-americano...&quot;     │
+    │                                              │
+    │  Chunk 3: &quot;...despesas diminuíram devido     │
+    │            a eficiências operacionais...&quot;    │
+    │                                              │
+    │  (12 chunks no total)                        │
+    └──────────────────────────────────────────────┘
+
+
+Passo 5: CRIAR EMBEDDINGS (A Mágica)
+════════════════════════════════════
+Cada chunk é convertido em números que representam seu significado.
+
+    O que são embeddings?
+
+    Computadores não entendem significado. Para um computador, &quot;cachorro&quot; e &quot;cão&quot;
+    são sequências de caracteres completamente diferentes, mesmo significando
+    a mesma coisa.
+
+    EMBEDDINGS convertem texto em números que capturam o significado:
+
+    ┌────────────────────────────────────────────────────────────────────┐
+    │                                                                    │
+    │  &quot;Eu amo cachorros&quot;    → [0.21, 0.85, 0.12, 0.53, 0.77, ...]       │
+    │                           (768 números)                            │
+    │                                                                    │
+    │  &quot;Eu adoro filhotes&quot;   → [0.22, 0.84, 0.11, 0.55, 0.76, ...]       │
+    │                           (768 números - MUITO SIMILARES!)         │
+    │                                                                    │
+    │  &quot;Eu odeio vegetais&quot;   → [0.89, 0.12, 0.76, 0.23, 0.11, ...]       │
+    │                           (768 números - MUITO DIFERENTES!)        │
+    │                                                                    │
+    └────────────────────────────────────────────────────────────────────┘
+
+    Note como &quot;cachorros&quot; e &quot;filhotes&quot; têm números similares? Isso porque
+    têm significados similares! É assim que a IA &quot;entende&quot; texto.
+
+    Por que 768 números?
+    É o tamanho que o modelo de embedding do Google usa. Mais números =
+    entendimento mais detalhado do significado. Pense nisso como coordenadas
+    em um espaço de 768 dimensões onde significados similares ficam próximos.
+
+
+Passo 6: ARMAZENAR TUDO
+═══════════════════════
+Os chunks e seus embeddings são salvos no banco de dados.
+
+    ┌──────────────────────────────────────────────────────────────────┐
+    │  Banco de Dados Supabase (PostgreSQL + pgvector)                 │
+    │  ════════════════════════════════════════════                    │
+    │                                                                  │
+    │  tabela documents:                                               │
+    │  ┌─────┬───────────────────────────┬────────┬───────────┐        │
+    │  │ id  │ file_name                 │ status │ chunks    │        │
+    │  ├─────┼───────────────────────────┼────────┼───────────┤        │
+    │  │ abc │ relatorio_trimestral.pdf  │ pronto │ 12        │        │
+    │  └─────┴───────────────────────────┴────────┴───────────┘        │
+    │                                                                  │
+    │  tabela chunks:                                                  │
+    │  ┌─────┬─────────────────────┬───────────────────────────┐       │
+    │  │ id  │ content             │ content_vector            │       │
+    │  ├─────┼─────────────────────┼───────────────────────────┤       │
+    │  │ 001 │ &quot;Relatório Q3...&quot;   │ [0.21, 0.85, 0.12, ...]   │       │
+    │  │ 002 │ &quot;Norte-americano...&quot;│ [0.33, 0.67, 0.45, ...]   │       │
+    │  │ ... │ ...                 │ ...                       │       │
+    │  └─────┴─────────────────────┴───────────────────────────┘       │
+    │                                                                  │
+    └──────────────────────────────────────────────────────────────────┘
+</pre>
+<h3>Fase 2: Fazendo Perguntas (Query)</h3>
+<pre>
+Passo 7: FAZER UMA PERGUNTA
+═══════════════════════════
+Você digita: &quot;Qual foi a receita do Q3?&quot;
+
+    ┌─────────────────────────┐
+    │                         │
+    │  Sua Pergunta           │
+    │  ═════════════          │
+    │                         │
+    │  &quot;Qual foi a            │
+    │   receita do Q3?&quot;       │
+    │                         │
+    └───────────┬─────────────┘
+                │
+                ▼
+
+Passo 8: CONVERTER PERGUNTA EM EMBEDDING
+════════════════════════════════════════
+Sua pergunta é convertida no mesmo formato de 768 números.
+
+    &quot;Qual foi a receita do Q3?&quot;
+              │
+              ▼
+    ┌────────────────────────────────────────┐
+    │  Modelo de Embedding Google Gemini     │
+    │  ══════════════════════════════════    │
+    │                                        │
+    │  Entrada: &quot;Qual foi a receita do Q3?&quot;  │
+    │  Saída: [0.19, 0.82, 0.15, 0.51, ...]  │
+    │          (768 números)                 │
+    │                                        │
+    └────────────────────────────────────────┘
+
+
+Passo 9: BUSCAR CHUNKS SIMILARES (Busca Vetorial)
+═════════════════════════════════════════════════
+Comparamos o embedding da sua pergunta com todos os embeddings dos chunks.
+
+    ┌────────────────────────────────────────────────────────────────────┐
+    │  Busca por Similaridade Vetorial                                   │
+    │  ═══════════════════════════════                                   │
+    │                                                                    │
+    │  Sua pergunta:  [0.19, 0.82, 0.15, 0.51, ...]                      │
+    │                                                                    │
+    │  Comparar com cada chunk:                                          │
+    │                                                                    │
+    │  Chunk 001: [0.21, 0.85, 0.12, 0.53, ...]                          │
+    │             Similaridade: 94% ✅ ALTA CORRESPONDÊNCIA!             │
+    │             Conteúdo: &quot;Receita Q3 2024 foi R$50 milhões...&quot;        │
+    │                                                                    │
+    │  Chunk 002: [0.33, 0.67, 0.45, 0.89, ...]                          │
+    │             Similaridade: 67%                                      │
+    │             Conteúdo: &quot;O departamento de marketing...&quot;             │
+    │                                                                    │
+    │  Chunk 003: [0.88, 0.12, 0.95, 0.11, ...]                          │
+    │             Similaridade: 23%                                      │
+    │             Conteúdo: &quot;Móveis do escritório foram trocados...&quot;     │
+    │                                                                    │
+    │  Resultado: Retornar os 5 chunks mais similares                    │
+    │                                                                    │
+    └────────────────────────────────────────────────────────────────────┘
+
+
+Passo 10: GERAR RESPOSTA
+════════════════════════
+A IA lê os chunks relevantes e escreve uma resposta.
+
+    ┌────────────────────────────────────────────────────────────────────┐
+    │  Google Gemini AI                                                  │
+    │  ═══════════════                                                   │
+    │                                                                    │
+    │  PROMPT ENVIADO PARA IA:                                           │
+    │  ════════════════════════                                          │
+    │                                                                    │
+    │  &quot;Você é um assistente útil. Responda a pergunta do usuário        │
+    │   baseado APENAS nas seguintes fontes. Cite suas fontes.           │
+    │                                                                    │
+    │   FONTE 1: Receita Q3 2024 foi R$50 milhões, representando         │
+    │   aumento de 15% em relação ao Q2...                               │
+    │                                                                    │
+    │   FONTE 2: A divisão por região mostra que América do Norte        │
+    │   contribuiu R$30 milhões...                                       │
+    │                                                                    │
+    │   PERGUNTA: Qual foi a receita do Q3?&quot;                             │
+    │                                                                    │
+    │  RESPOSTA DA IA:                                                   │
+    │  ════════════════                                                  │
+    │                                                                    │
+    │  &quot;Baseado no Relatório Q3 2024, a receita foi R$50 milhões,        │
+    │   um aumento de 15% em relação ao Q2 [Fonte 1]. América do Norte   │
+    │   foi o maior contribuidor com R$30 milhões [Fonte 2].&quot;            │
+    │                                                                    │
+    └────────────────────────────────────────────────────────────────────┘
+
+
+Passo 11: EXIBIR RESPOSTA COM FONTES
+════════════════════════════════════
+Você vê a resposta com referências de fonte clicáveis.
+
+    ┌────────────────────────────────────────────────────────────────────┐
+    │  Interface de Chat                                                 │
+    │  ═════════════════                                                 │
+    │                                                                    │
+    │  Você: Qual foi a receita do Q3?                                   │
+    │                                                                    │
+    │  Assistente: Baseado no Relatório Q3 2024, a receita foi           │
+    │  R$50 milhões, um aumento de 15% em relação ao Q2 [Fonte 1].       │
+    │  América do Norte foi o maior contribuidor com R$30 milhões        │
+    │  [Fonte 2].                                                        │
+    │                                                                    │
+    │  Fontes:                                                           │
+    │  ┌────────────────────────────────────────────────────────────┐    │
+    │  │ [1] relatorio_trimestral.pdf (94% correspondência)         │    │
+    │  │     &quot;Receita Q3 2024 foi R$50 milhões, representando...&quot;   │    │
+    │  ├────────────────────────────────────────────────────────────┤    │
+    │  │ [2] relatorio_trimestral.pdf (89% correspondência)         │    │
+    │  │     &quot;A divisão por região mostra América do Norte...&quot;      │    │
+    │  └────────────────────────────────────────────────────────────┘    │
+    │                                                                    │
+    └────────────────────────────────────────────────────────────────────┘
+</pre>
+<h2>O Que Torna o MegaRAG Especial?</h2>
+<p>A maioria dos sistemas RAG só funciona com documentos de texto. O MegaRAG funciona com <strong>tudo</strong>:</p>
+<table>
+<tr><th>Tipo de Arquivo</th><th>O Que o MegaRAG Faz</th><th>Como Funciona</th></tr>
+<tr><th>**PDF**</th><th>Extrai texto, tabelas, imagens</th><th>IA lê cada página e descreve conteúdo visual</th></tr>
+<tr><th>**Word (.docx)**</th><th>Extrai todo texto e formatação</th><th>Parser de documento extrai conteúdo</th></tr>
+<tr><th>**PowerPoint (.pptx)**</th><th>Extrai conteúdo dos slides</th><th>Cada slide se torna texto pesquisável</th></tr>
+<tr><th>**Excel (.xlsx)**</th><th>Extrai dados das células</th><th>Tabelas convertidas em texto pesquisável</th></tr>
+<tr><th>**Imagens**</th><th>Descreve o que está na imagem</th><th>IA Vision analisa: &quot;Um gráfico de barras mostrando vendas por região...&quot;</th></tr>
+<tr><th>**Vídeos**</th><th>Analisa conteúdo do vídeo ao longo do tempo</th><th>IA assiste em intervalos: &quot;Aos 0:30, o apresentador discute...&quot;</th></tr>
+<tr><th>**Áudio**</th><th>Transcreve fala para texto</th><th>IA ouve e converte fala em texto pesquisável</th></tr>
+<tr><th>**Arquivos texto**</th><th>Lê diretamente</th><th>Extração direta de texto</th></tr>
+</table>
+<p>---</p>
+<h1>🔧 A Tecnologia: Como Funciona?</h1>
+<h2>A Stack Tecnológica</h2>
+<p>Aqui está cada peça de tecnologia no MegaRAG e por que a usamos:</p>
+<pre>
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                     │
+│                              SEU NAVEGADOR WEB                                      │
+│                              ═════════════════                                      │
+│                                                                                     │
+│   O quê: Chrome, Firefox, Safari ou Edge                                            │
+│   Por quê: Você interage com o MegaRAG através de um app web                        │
+│                                                                                     │
+│   Você vê:                                                                          │
+│   • Página de upload de documentos                                                  │
+│   • Interface de chat                                                               │
+│   • Resultados de busca                                                             │
+│                                                                                     │
+└────────────────────────────────────────────┬────────────────────────────────────────┘
+                                             │
+                                             │ Requisições HTTP (como carregar página)
+                                             │
+                                             ▼
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                     │
+│                              APLICAÇÃO NEXT.JS                                      │
+│                              ═════════════════                                      │
+│                                                                                     │
+│   O quê: Um framework React que lida com frontend e backend                         │
+│   Por quê: Uma base de código para tudo, ótima experiência de desenvolvimento       │
+│                                                                                     │
+│   ┌─────────────────────────────────┐    ┌─────────────────────────────────┐        │
+│   │       FRONTEND (React)          │    │       BACKEND (Rotas API)       │        │
+│   │       ═════════════════         │    │       ═════════════════════     │        │
+│   │                                 │    │                                 │        │
+│   │  • src/app/page.tsx            │    │  • src/app/api/upload/          │        │
+│   │    (Página inicial)             │    │    (Gerencia uploads)           │        │
+│   │                                 │    │                                 │        │
+│   │  • src/app/dashboard/          │    │  • src/app/api/query/           │        │
+│   │    (Aplicação principal)        │    │    (Gerencia perguntas)         │        │
+│   │                                 │    │                                 │        │
+│   │  • src/components/             │    │  • src/app/api/documents/       │        │
+│   │    (Partes de UI reutilizáveis) │    │    (Listar, deletar docs)       │        │
+│   │                                 │    │                                 │        │
+│   │  Escrito em: TypeScript        │    │  Escrito em: TypeScript         │        │
+│   │  Estilização: Tailwind CSS      │    │  Roda em: Servidor Node.js      │        │
+│   └─────────────────────────────────┘    └─────────────────────────────────┘        │
+│                                                                                     │
+└────────────┬────────────────────────────────────────────────────────┬───────────────┘
+             │                                                        │
+             │ Queries do banco                                       │ Chamadas API IA
+             │ Armazenamento de arquivos                              │
+             ▼                                                        ▼
+┌─────────────────────────────────────────┐    ┌─────────────────────────────────────────┐
+│                                         │    │                                         │
+│            SUPABASE                     │    │            GOOGLE GEMINI                │
+│            ════════                     │    │            ═════════════                │
+│                                         │    │                                         │
+│   O quê: &quot;Backend as a Service&quot;         │    │   O quê: Modelo de IA do Google         │
+│   Por quê: Não precisamos gerenciar     │    │   Por quê: Melhor custo-benefício       │
+│   servidores                            │    │                                         │
+│                                         │    │   Fornece:                              │
+│   Fornece:                              │    │   ┌───────────────────────────────┐     │
+│   ┌───────────────────────────────┐     │    │   │   Entendimento de Texto      │     │
+│   │   Banco PostgreSQL            │     │    │   │   ════════════════════       │     │
+│   │   ════════════════            │     │    │   │                               │     │
+│   │                               │     │    │   │   • Ler e entender PDFs       │     │
+│   │   Armazena todos os dados:    │     │    │   │   • Descrever imagens         │     │
+│   │   • Metadados de documentos   │     │    │   │   • Analisar conteúdo vídeo   │     │
+│   │   • Chunks de texto           │     │    │   │   • Transcrever áudio         │     │
+│   │   • Embeddings (vetores)      │     │    │   │   • Gerar respostas           │     │
+│   │   • Entidades e relações      │     │    │   │                               │     │
+│   │   • Histórico de chat         │     │    │   ├───────────────────────────────┤     │
+│   │                               │     │    │   │   Geração de Embedding        │     │
+│   │   Com extensão pgvector:      │     │    │   │   ══════════════════════      │     │
+│   │   • Armazena vetores 768-dim  │     │    │   │                               │     │
+│   │   • Busca rápida por similar. │     │    │   │   • Converte texto em números │     │
+│   │                               │     │    │   │   • Vetores 768 dimensões     │     │
+│   ├───────────────────────────────┤     │    │   │   • Entendimento semântico    │     │
+│   │   Armazenamento de Arquivos   │     │    │   │                               │     │
+│   │   ═══════════════════════     │     │    │   ├───────────────────────────────┤     │
+│   │                               │     │    │   │   File API                    │     │
+│   │   Armazena arquivos originais:│     │    │   │   ════════                    │     │
+│   │   • PDFs                      │     │    │   │                               │     │
+│   │   • Vídeos                    │     │    │   │   • Upload arquivos grandes   │     │
+│   │   • Imagens                   │     │    │   │   • Processa vídeos (até 1GB) │     │
+│   │   • Áudio                     │     │    │   │   • Processa áudio            │     │
+│   └───────────────────────────────┘     │    │   └───────────────────────────────┘     │
+│                                         │    │                                         │
+│   Tier grátis: 500MB banco, 1GB storage │    │   Tier grátis: 15 req/min, 1M tokens/dia│
+│                                         │    │                                         │
+└─────────────────────────────────────────┘    └─────────────────────────────────────────┘
+</pre>
+<h2>Entendendo Conceitos-Chave</h2>
+<h3>O Que é pgvector?</h3>
+<p>PostgreSQL (o banco de dados) é ótimo para armazenar e buscar dados normais. Mas não suporta nativamente busca por <strong>similaridade</strong>.</p>
+<p>Por exemplo, busca normal em banco:</p>
+<pre>
+-- Encontra correspondência exata: só retorna &quot;Contrato Smith&quot;
+SELECT * FROM documents WHERE name = &#x27;Contrato Smith&#x27;;
+</pre>
+<p>Mas com embeddings, precisamos de <strong>busca por similaridade</strong>:</p>
+<pre>
+-- Encontra documentos SIMILARES a &quot;acordo Smith&quot;
+-- Deveria retornar: &quot;Contrato Smith&quot;, &quot;Acordo J. Smith&quot;, &quot;Contrato com Smith Inc.&quot;
+SELECT * FROM documents
+ORDER BY embedding &lt;=&gt; query_embedding  -- Encontra mais similares
+LIMIT 5;
+</pre>
+<p><strong>pgvector</strong> é uma extensão que adiciona essa capacidade:</p>
+<ul>
+<li>Tipo de dado <code>VECTOR(768)</code>: Armazena vetores de 768 dimensões</li>
+<li>Operador <code><=></code>: Calcula distância cosseno entre vetores</li>
+<li>Índice <code>HNSW</code>: Torna busca por similaridade rápida (sem ele, compararíamos com cada linha)</li>
+</ul>
+<h3>O Que é HNSW?</h3>
+<p>HNSW significa "Hierarchical Navigable Small World" (Mundo Pequeno Navegável Hierárquico).</p>
+<p>Sem entrar muito em detalhes técnicos, é uma forma de organizar vetores para encontrar similares rapidamente:</p>
+<pre>
+Sem HNSW (lento):
+══════════════════
+Embedding da pergunta: [0.1, 0.2, 0.3, ...]
+
+Comparar com chunk 1... 45% similar
+Comparar com chunk 2... 23% similar
+Comparar com chunk 3... 87% similar  ← Encontrou um bom!
+Comparar com chunk 4... 12% similar
+Comparar com chunk 5... 67% similar
+... comparar com TODOS os 10.000 chunks (lento!)
+
+
+Com HNSW (rápido):
+══════════════════
+Embedding da pergunta: [0.1, 0.2, 0.3, ...]
+
+Começa em ponto aleatório, pula para vizinhos mais próximos:
+Chunk 500 (45%) → Chunk 234 (67%) → Chunk 891 (89%) → Encontrado!
+
+Só comparou ~50 chunks em vez de 10.000 (rápido!)
+</pre>
+<h3>Entendendo Similaridade de Cosseno</h3>
+<p>Quando comparamos dois embeddings, usamos "similaridade de cosseno":</p>
+<pre>
+Vetor A: [0.5, 0.5]    (apontando nordeste)
+Vetor B: [0.6, 0.7]    (também apontando nordeste-ish)
+Vetor C: [-0.5, 0.5]   (apontando noroeste)
+
+Similaridade de cosseno mede o ÂNGULO entre vetores:
+
+A e B: Ângulo pequeno = ALTA similaridade (0.98)
+A e C: Ângulo grande = BAIXA similaridade (0.0)
+
+         B
+        /
+       /
+      / ângulo pequeno
+     /
+    A────────────
+                  \
+                   \ ângulo grande
+                    \
+                     C
+
+Isso funciona independente do &quot;comprimento&quot; dos vetores,
+o que é perfeito para comparar embeddings de texto.
+</pre>
+<p>---</p>
+<h1>📋 Pré-requisitos: O Que Você Precisa Antes de Começar</h1>
+<p>Antes de poder rodar o MegaRAG, você precisa configurar algumas coisas. Esta seção guia você por cada uma.</p>
+<h2>Software Necessário</h2>
+<h3>1. Node.js (Runtime JavaScript)</h3>
+<p><strong>O que é Node.js?</strong></p>
+<p>Node.js permite que seu computador execute JavaScript fora de um navegador web. Como o MegaRAG é construído com JavaScript/TypeScript, você precisa do Node.js para rodá-lo.</p>
+<p><strong>Como instalar Node.js:</strong></p>
+<p><details></p>
+<p><summary><strong>Opção A: Baixar do Site (Mais Fácil)</strong></summary></p>
+<p>1. Vá para <a href="https://nodejs.org/">nodejs.org</a></p>
+<p>2. Você verá dois botões de download:</p>
+<ul>
+<li><strong>LTS (Long Term Support)</strong> - Escolha este!</li>
+<li>Current - Tem recursos mais novos mas menos estável</li>
+</ul>
+<p>3. Clique no botão LTS para baixar</p>
+<p>4. Execute o instalador:</p>
+<ul>
+<li><strong>Windows</strong>: Dê duplo clique no arquivo <code>.msi</code>, clique Próximo pelo assistente</li>
+<li><strong>Mac</strong>: Dê duplo clique no arquivo <code>.pkg</code>, siga os prompts</li>
+</ul>
+<p>5. Reinicie seu terminal/prompt de comando</p>
+<p></details></p>
+<p><details></p>
+<p><summary><strong>Opção B: Usando nvm (Recomendado para desenvolvedores)</strong></summary></p>
+<p>nvm (Node Version Manager) permite trocar facilmente entre versões do Node.js.</p>
+<p><strong>Mac/Linux:</strong></p>
+<pre>
+# Instalar nvm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+
+# Reinicie o terminal, depois instale Node.js
+nvm install 18
+nvm use 18
+</pre>
+<p><strong>Windows:</strong></p>
+<p>Baixe e instale <a href="https://github.com/coreybutler/nvm-windows/releases">nvm-windows</a></p>
+<p></details></p>
+<p><strong>Verificar se Node.js está instalado:</strong></p>
+<p>Abra Terminal (Mac) ou Prompt de Comando (Windows) e execute:</p>
+<pre>
+node --version
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+v18.17.0
+</pre>
+<p>(ou qualquer versão 18.x ou superior)</p>
+<p><strong>Se você ver um erro:</strong></p>
+<ul>
+<li>"node is not recognized" - Node.js não está instalado ou não está no seu PATH</li>
+<li>Tente reiniciar seu terminal</li>
+<li>Se usar Windows, certifique-se de reiniciar o Prompt de Comando após instalação</li>
+</ul>
+<p>---</p>
+<h3>2. Git (Controle de Versão)</h3>
+<p><strong>O que é Git?</strong></p>
+<p>Git é uma ferramenta que permite baixar código do GitHub e rastrear alterações no seu próprio código.</p>
+<p><strong>Como instalar Git:</strong></p>
+<p><details></p>
+<p><summary><strong>Windows</strong></summary></p>
+<p>1. Vá para <a href="https://git-scm.com/download/windows">git-scm.com/download/windows</a></p>
+<p>2. O download deve começar automaticamente</p>
+<p>3. Execute o instalador com configurações padrão (continue clicando Próximo)</p>
+<p></details></p>
+<p><details></p>
+<p><summary><strong>Mac</strong></summary></p>
+<p>Git vem pré-instalado na maioria dos Macs. Se não:</p>
+<pre>
+# Usando Homebrew (se você tiver)
+brew install git
+
+# Ou será solicitada instalação do Xcode Command Line Tools
+git --version
+</pre>
+<p></details></p>
+<p><details></p>
+<p><summary><strong>Linux</strong></summary></p>
+<pre>
+# Ubuntu/Debian
+sudo apt-get install git
+
+# Fedora
+sudo dnf install git
+</pre>
+<p></details></p>
+<p><strong>Verificar se Git está instalado:</strong></p>
+<pre>
+git --version
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+git version 2.39.0
+</pre>
+<p>(ou qualquer versão 2.x)</p>
+<p>---</p>
+<h2>Contas Necessárias</h2>
+<h3>3. Conta Supabase (Grátis)</h3>
+<p><strong>O que é Supabase?</strong></p>
+<p>Supabase é um "Backend as a Service" que fornece:</p>
+<ul>
+<li>Um banco PostgreSQL (onde armazenamos todos os dados)</li>
+<li>Armazenamento de arquivos (onde armazenamos documentos enviados)</li>
+<li>Geração automática de API</li>
+<li>Extensão pgvector (para busca semântica)</li>
+</ul>
+<p><strong>Por que Supabase?</strong></p>
+<ul>
+<li>Tier grátis é muito generoso (500MB banco, 1GB armazenamento)</li>
+<li>Serviço gerenciado (você não precisa configurar servidores)</li>
+<li>Tem pgvector pré-instalado</li>
+<li>Dashboard fácil de usar</li>
+</ul>
+<p><strong>Como criar uma conta Supabase:</strong></p>
+<p>1. Vá para <a href="https://supabase.com/">supabase.com</a></p>
+<p>2. Clique <strong>"Start your project"</strong> (canto superior direito)</p>
+<p>3. Clique <strong>"Sign up with GitHub"</strong> (mais fácil) ou use email</p>
+<p>4. Se usar GitHub:</p>
+<ul>
+<li>Clique "Authorize Supabase"</li>
+<li>Pode ser necessário verificar seu email</li>
+</ul>
+<p>5. Você chegará no Dashboard do Supabase</p>
+<p>6. <strong>Não crie um projeto ainda</strong> - faremos isso nos passos de configuração</p>
+<p><strong>O que você deve ver:</strong></p>
+<p>O Dashboard do Supabase com um botão "New project".</p>
+<p>---</p>
+<h3>4. Chave API Google AI (Grátis)</h3>
+<p><strong>O que é a Google AI API?</strong></p>
+<p>É como acessamos os modelos Gemini AI do Google programaticamente. Gemini é a IA que:</p>
+<ul>
+<li>Lê e entende seus documentos</li>
+<li>Cria embeddings (os vetores de 768 números)</li>
+<li>Gera respostas para suas perguntas</li>
+</ul>
+<p><strong>Por que Gemini?</strong></p>
+<ul>
+<li>Excelente qualidade pelo preço</li>
+<li>Pode lidar com imagens, vídeo e áudio</li>
+<li>Tier grátis generoso (15 requisições/minuto, 1 milhão tokens/dia)</li>
+<li>Fácil de configurar</li>
+</ul>
+<p><strong>Como obter uma chave API Google AI:</strong></p>
+<p>1. Vá para <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></p>
+<p>2. Faça login com sua conta Google (Gmail)</p>
+<p>3. Pode aparecer uma tela de boas-vindas - clique para continuar</p>
+<p>4. Clique <strong>"Create API key"</strong></p>
+<p>5. Clique <strong>"Create API key in new project"</strong> (ou selecione projeto existente)</p>
+<p>6. <strong>Copie a chave API imediatamente!</strong></p>
+<ul>
+<li>Começa com <code>AIza</code></li>
+<li>Tem cerca de 40 caracteres</li>
+<li>Exemplo: <code>AIzaSyC1234567890abcdefghijklmnopqrstuvwx</code></li>
+</ul>
+<p>7. <strong>Salve esta chave em lugar seguro</strong> (app de Notas, gerenciador de senhas, etc.)</p>
+<ul>
+<li>Você não poderá ver novamente no dashboard do Google</li>
+<li>Se perder, precisará criar uma nova</li>
+</ul>
+<p><strong>O que você deve ver:</strong></p>
+<p>Uma página mostrando sua chave API com botão "Copy".</p>
+<p><strong>Notas importantes:</strong></p>
+<ul>
+<li>Esta chave é <strong>secreta</strong> - não compartilhe publicamente nem faça commit no GitHub</li>
+<li>O tier grátis tem limites, mas são generosos para uso pessoal</li>
+<li>Se atingir limites de taxa, espere um minuto e tente novamente</li>
+</ul>
+<p>---</p>
+<h2>Checklist de Resumo</h2>
+<p>Antes de prosseguir, certifique-se de ter:</p>
+<ul>
+<li>[ ] <strong>Node.js</strong> instalado (execute <code>node --version</code> para verificar)</li>
+<li>[ ] <strong>Git</strong> instalado (execute <code>git --version</code> para verificar)</li>
+<li>[ ] <strong>Conta Supabase</strong> criada (você deve ver o dashboard)</li>
+<li>[ ] <strong>Chave API Google AI</strong> copiada e salva em lugar seguro</li>
+</ul>
+<p>---</p>
+<h1>🚀 Guia de Configuração Passo a Passo</h1>
+<p>Agora vamos configurar tudo. Siga estes passos na ordem.</p>
+<h2>Passo 1: Baixar o Código</h2>
+<h3>Passo 1.1: Abrir Seu Terminal</h3>
+<p><strong>O que é um terminal?</strong></p>
+<p>Um terminal (também chamado linha de comando ou prompt de comando) é uma interface baseada em texto para seu computador. Em vez de clicar botões, você digita comandos.</p>
+<p><strong>Como abrir o terminal:</strong></p>
+<ul>
+<li><strong>Mac</strong>: Pressione <code>Cmd + Espaço</code>, digite "Terminal", pressione Enter</li>
+<li><strong>Windows</strong>: Pressione <code>Win + R</code>, digite "cmd", pressione Enter (ou busque "Prompt de Comando" ou "PowerShell")</li>
+<li><strong>Linux</strong>: Pressione <code>Ctrl + Alt + T</code></li>
+</ul>
+<p>Você deve ver uma janela com um cursor piscando, algo como:</p>
+<pre>
+seu-usuario@seu-computador ~ %
+</pre>
+<h3>Passo 1.2: Navegar Para Onde Você Quer o Projeto</h3>
+<p>Quando você baixa código, ele vai para sua pasta atual. Vamos colocar em algum lugar adequado.</p>
+<p><strong>Opção A: Usar seu diretório home (mais simples)</strong></p>
+<pre>
+# Ir para seu diretório home
+cd ~
+</pre>
+<p><strong>Opção B: Usar uma pasta específica</strong></p>
+<pre>
+# Exemplo: Colocar em uma pasta &quot;Projetos&quot;
+cd ~/Projetos
+
+# Se a pasta Projetos não existir, crie primeiro:
+mkdir -p ~/Projetos
+cd ~/Projetos
+</pre>
+<p><strong>Como verificar onde você está:</strong></p>
+<pre>
+pwd
+</pre>
+<p>Isso imprime seu diretório atual. Você deve ver algo como:</p>
+<ul>
+<li>Mac: <code>/Users/seunome</code> ou <code>/Users/seunome/Projetos</code></li>
+<li>Windows: <code>C:\Users\seunome</code> ou <code>C:\Users\seunome\Projetos</code></li>
+</ul>
+<h3>Passo 1.3: Clonar o Repositório</h3>
+<p>"Clonar" significa baixar uma cópia do código do GitHub.</p>
+<pre>
+git clone https://github.com/linnoff88-dev/arckhe-MegaRAG.git
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Cloning into &#x27;MegaRAG&#x27;...
+remote: Enumerating objects: 150, done.
+remote: Counting objects: 100% (150/150), done.
+remote: Compressing objects: 100% (100/100), done.
+remote: Total 150 (delta 45), reused 140 (delta 35)
+Receiving objects: 100% (150/150), 250.00 KiB | 2.50 MiB/s, done.
+Resolving deltas: 100% (45/45), done.
+</pre>
+<p><strong>Se você ver um erro:</strong></p>
+<ul>
+<li><code>git: command not found</code> - Git não está instalado. Volte aos Pré-requisitos.</li>
+<li><code>Repository not found</code> - Verifique erros de digitação na URL</li>
+<li><code>Permission denied</code> - Pode ser necessário autenticar no GitHub</li>
+</ul>
+<h3>Passo 1.4: Entrar na Pasta do Projeto</h3>
+<pre>
+cd MegaRAG
+</pre>
+<p>Agora você está dentro da pasta do projeto. Verifique:</p>
+<pre>
+pwd
+</pre>
+<p>Deve mostrar: <code>/Users/seunome/MegaRAG</code> ou similar</p>
+<h3>Passo 1.5: Instalar Dependências</h3>
+<p>Projetos JavaScript usam "pacotes" (bibliotecas de código pré-escritas) para tarefas comuns. O arquivo <code>package.json</code> lista todos os pacotes que o MegaRAG precisa. O comando <code>npm install</code> baixa todos eles.</p>
+<pre>
+npm install
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+npm warn deprecated some-package@1.0.0: ...
+(Alguns avisos são normais, não se preocupe)
+
+added 285 packages, and audited 286 packages in 15s
+
+72 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+</pre>
+<p><strong>Se você ver erros:</strong></p>
+<ul>
+<li><code>npm: command not found</code> - Node.js não está instalado corretamente</li>
+<li><code>EACCES: permission denied</code> - No Mac/Linux, tente: <code>sudo npm install</code></li>
+<li>Erros de rede - Verifique sua conexão de internet</li>
+</ul>
+<p><strong>O que acabou de acontecer?</strong></p>
+<ul>
+<li>npm leu <code>package.json</code> para ver quais pacotes precisamos</li>
+<li>Baixou ~285 pacotes para uma pasta chamada <code>node_modules</code></li>
+<li>Esta pasta é grande (~200MB) mas você nunca precisa olhar dentro</li>
+</ul>
+<h3>Passo 1.6: Verificar a Estrutura do Projeto</h3>
+<p>Vamos garantir que tudo foi baixado corretamente:</p>
+<pre>
+ls -la
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+drwxr-xr-x   node_modules/
+drwxr-xr-x   public/
+drwxr-xr-x   src/
+-rw-r--r--   .env.example
+-rw-r--r--   .gitignore
+-rw-r--r--   next.config.mjs
+-rw-r--r--   package.json
+-rw-r--r--   package-lock.json
+-rw-r--r--   README.md
+-rw-r--r--   tsconfig.json
+...
+</pre>
+<p>Se você não vir <code>node_modules</code>, execute <code>npm install</code> novamente.</p>
+<p>---</p>
+<h2>Passo 2: Criar Seu Projeto Supabase</h2>
+<h3>Passo 2.1: Ir Para o Dashboard do Supabase</h3>
+<p>1. Abra seu navegador</p>
+<p>2. Vá para <a href="https://supabase.com/">supabase.com</a></p>
+<p>3. Clique <strong>"Dashboard"</strong> (canto superior direito) ou faça login</p>
+<h3>Passo 2.2: Criar um Novo Projeto</h3>
+<p>1. Clique o grande botão <strong>"New project"</strong></p>
+<p>2. Preencha o formulário:</p>
+<ul>
+<li><strong>Organization</strong>: Selecione sua organização pessoal (ou crie uma)</li>
+<li><strong>Name</strong>: <code>megarag</code> (ou qualquer nome que goste)</li>
+<li><strong>Database Password</strong>: Clique "Generate a password"</li>
+<li><strong>IMPORTANTE</strong>: Copie esta senha e salve em algum lugar! Você não verá novamente.</li>
+<li><strong>Region</strong>: Escolha a mais próxima de você</li>
+<li>Se você está no Brasil: <code>sa-east-1</code></li>
+<li>Se está nos EUA: <code>us-east-1</code> ou <code>us-west-1</code></li>
+<li>Se está na Europa: <code>eu-west-1</code> ou <code>eu-central-1</code></li>
+<li><strong>Pricing Plan</strong>: Tier grátis está bom</li>
+</ul>
+<p>3. Clique <strong>"Create new project"</strong></p>
+<p>4. <strong>Espere 2-3 minutos</strong> enquanto o Supabase configura seu banco</p>
+<p><strong>O que você deve ver:</strong></p>
+<p>Uma tela de progresso dizendo "Setting up project..." seguida do Dashboard do Projeto.</p>
+<h3>Passo 2.3: Obter Suas Credenciais do Supabase</h3>
+<p>Uma vez que seu projeto está pronto:</p>
+<p>1. Clique no ícone <strong>Settings</strong> (engrenagem ⚙️) na barra lateral esquerda</p>
+<p>2. Clique <strong>API</strong> em "Project Settings"</p>
+<p>3. Você verá uma página com suas credenciais</p>
+<p><strong>Encontre e copie estes três valores:</strong></p>
+<table>
+<tr><th>Campo</th><th>Onde encontrar</th><th>Como parece</th></tr>
+<tr><th>**Project URL**</th><th>Em &quot;Project URL&quot;</th><th>`https://abcd1234.supabase.co`</th></tr>
+<tr><th>**anon public**</th><th>Em &quot;Project API keys&quot;</th><th>`eyJhbGciOiJIUzI1...` (JWT mais curto)</th></tr>
+<tr><th>**service_role**</th><th>Em &quot;Project API keys&quot; (clique &quot;Reveal&quot;)</th><th>`eyJhbGciOiJIUzI1...` (JWT mais longo)</th></tr>
+</table>
+<p><strong>IMPORTANTE:</strong></p>
+<ul>
+<li>Mantenha a chave <strong>service_role</strong> SECRETA. Ela tem acesso total ao banco.</li>
+<li>A chave <strong>anon</strong> é segura para usar no código do navegador (tem permissões limitadas)</li>
+</ul>
+<p><strong>Anote ou cole em um app de notas. Você precisará em breve.</strong></p>
+<p>---</p>
+<h2>Passo 3: Configurar o Banco de Dados</h2>
+<p>Agora precisamos criar as tabelas e funções que o MegaRAG usa.</p>
+<h3>Passo 3.1: Abrir o Editor SQL</h3>
+<p>1. No Dashboard do Supabase, clique <strong>SQL Editor</strong> na barra lateral esquerda</p>
+<p>2. Você verá uma janela de query em branco</p>
+<p>3. É aqui que executaremos comandos SQL</p>
+<h3>Passo 3.2: Executar Cada Comando SQL</h3>
+<p><strong>Como executar SQL no Supabase:</strong></p>
+<p>1. Copie o código SQL abaixo</p>
+<p>2. Cole no Editor SQL</p>
+<p>3. Clique o botão verde <strong>"Run"</strong> (ou pressione Cmd/Ctrl + Enter)</p>
+<p>4. Verifique a mensagem de sucesso na parte inferior</p>
+<p>5. Repita para o próximo bloco SQL</p>
+<p><strong>Execute estes comandos SQL na ordem:</strong></p>
+<p>---</p>
+<h3>Comando SQL 1: Habilitar Extensão pgvector</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Habilitar extensão pgvector
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que isso faz:
+-- pgvector é uma extensão PostgreSQL que nos permite armazenar e buscar embeddings
+-- (aqueles arrays de 768 números que representam significado). Sem esta extensão,
+-- PostgreSQL não saberia o que fazer com dados vetoriais.
+--
+-- O que acontece:
+-- Após executar, PostgreSQL ganha novas capacidades:
+-- • Tipo de dado VECTOR(768) - pode armazenar arrays de 768 números de ponto flutuante
+-- • Operador &lt;=&gt; - pode calcular distância entre dois vetores
+-- • Tipo de índice HNSW - pode criar índices de busca por similaridade rápidos
+
+CREATE EXTENSION IF NOT EXISTS vector;
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Comando SQL 2: Criar Tabela de Documentos</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Criar tabela documents
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que isso faz:
+-- Esta tabela armazena metadados sobre cada arquivo enviado. Pense nela como o
+-- &quot;catálogo de fichas&quot; que rastreia quais arquivos existem e seu status de processamento.
+--
+-- O que cada coluna significa:
+-- • id: Um identificador único para cada documento (geramos isso)
+-- • file_name: O nome original do arquivo como &quot;relatorio_trimestral.pdf&quot;
+-- • file_type: A extensão como &quot;pdf&quot;, &quot;mp4&quot;, &quot;png&quot;
+-- • file_size: O tamanho do arquivo em bytes
+-- • file_path: Onde o arquivo está armazenado no Supabase Storage
+-- • status: Onde estamos no processamento: pending → processing → processed → (ou failed)
+-- • chunks_count: Quantos chunks de texto foram criados deste documento
+-- • error_message: Se o processamento falhou, o que deu errado
+-- • metadata: Campo JSON flexível para dados extras
+-- • created_at/updated_at: Quando o registro foi criado/modificado
+
+CREATE TABLE IF NOT EXISTS documents (
+    id VARCHAR(255) PRIMARY KEY,
+    workspace VARCHAR(255) DEFAULT &#x27;default&#x27;,
+    file_name VARCHAR(1024) NOT NULL,
+    file_type VARCHAR(50) NOT NULL,
+    file_size BIGINT,
+    file_path TEXT,
+    status VARCHAR(64) DEFAULT &#x27;pending&#x27;,
+    chunks_count INTEGER DEFAULT 0,
+    error_message TEXT,
+    metadata JSONB DEFAULT &#x27;{}&#x27;::jsonb,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Índices tornam queries mais rápidas pré-organizando os dados
+-- Pense neles como o índice no final de um livro
+CREATE INDEX IF NOT EXISTS idx_documents_status ON documents(status);
+CREATE INDEX IF NOT EXISTS idx_documents_file_type ON documents(file_type);
+CREATE INDEX IF NOT EXISTS idx_documents_created_at ON documents(created_at);
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Comando SQL 3: Criar Tabela de Chunks</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Criar tabela chunks
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que isso faz:
+-- Esta é a tabela MAIS IMPORTANTE. Ela armazena o conteúdo real dos seus
+-- documentos, dividido em pedaços pesquisáveis, junto com seus embeddings.
+--
+-- Por que &quot;chunks&quot;?
+-- Documentos podem ser muito longos (100+ páginas). Não podemos pesquisar a coisa
+-- toda de uma vez. Em vez disso, dividimos em pedaços menores (~800 palavras cada) e
+-- pesquisamos esses. Quando você faz uma pergunta, encontramos os chunks mais
+-- relevantes, não documentos inteiros.
+--
+-- O que cada coluna significa:
+-- • id: Identificador único para este chunk
+-- • document_id: De qual documento este chunk veio (liga à tabela documents)
+-- • chunk_order_index: A ordem deste chunk (1º, 2º, 3º pedaço do doc)
+-- • content: O conteúdo de texto real deste chunk
+-- • content_vector: O embedding - 768 números representando o significado
+-- • tokens: Quantos tokens (aproximadamente palavras) estão neste chunk
+-- • chunk_type: Que tipo de conteúdo: text, image, table, video_segment, audio
+-- • page_idx: De qual página isso veio (para PDFs)
+-- • timestamp_start/end: Intervalo de tempo (para vídeo/áudio)
+--
+-- A cláusula REFERENCES cria uma &quot;chave estrangeira&quot;:
+-- • Significa que document_id DEVE existir na tabela documents
+-- • ON DELETE CASCADE significa: se deletarmos um documento, deletamos seus chunks também
+
+CREATE TABLE IF NOT EXISTS chunks (
+    id VARCHAR(255) PRIMARY KEY,
+    workspace VARCHAR(255) DEFAULT &#x27;default&#x27;,
+    document_id VARCHAR(255) REFERENCES documents(id) ON DELETE CASCADE,
+    chunk_order_index INTEGER,
+    content TEXT NOT NULL,
+    content_vector VECTOR(768),
+    tokens INTEGER,
+    chunk_type VARCHAR(50) DEFAULT &#x27;text&#x27;,
+    page_idx INTEGER,
+    timestamp_start FLOAT,
+    timestamp_end FLOAT,
+    metadata JSONB DEFAULT &#x27;{}&#x27;::jsonb,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Índice para encontrar rapidamente todos os chunks de um documento
+CREATE INDEX IF NOT EXISTS idx_chunks_document_id ON chunks(document_id);
+CREATE INDEX IF NOT EXISTS idx_chunks_type ON chunks(chunk_type);
+
+-- Índice HNSW para busca rápida por similaridade vetorial
+-- Esta é a mágica que torna a busca semântica rápida
+-- Sem ele, teríamos que comparar cada chunk (lento!)
+-- Com ele, podemos encontrar chunks similares em milissegundos
+--
+-- Parâmetros:
+-- • vector_cosine_ops: Usa similaridade de cosseno (mede ângulo entre vetores)
+-- • m = 16: Número de conexões por nó (maior = mais preciso, mais memória)
+-- • ef_construction = 64: Qualidade de construção (maior = melhor índice, construção mais lenta)
+CREATE INDEX IF NOT EXISTS idx_chunks_vector ON chunks
+USING hnsw (content_vector vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Comando SQL 4: Criar Tabela de Entidades</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Criar tabela entities
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que isso faz:
+-- Esta tabela armazena &quot;entidades&quot; extraídas dos seus documentos. Entidades são
+-- coisas notáveis como pessoas, empresas, lugares, conceitos, etc.
+--
+-- Por que entidades?
+-- Entidades permitem busca mais inteligente. Em vez de apenas encontrar texto
+-- que corresponde à sua query, podemos entender SOBRE O QUE você está perguntando.
+--
+-- Exemplo:
+-- Documento menciona &quot;Tim Cook&quot; múltiplas vezes em diferentes chunks.
+-- Criamos UMA entidade para &quot;Tim Cook&quot; com tipo &quot;PERSON&quot; e descrição
+-- como &quot;CEO da Apple Inc., mencionado no contexto de anúncios de produtos.&quot;
+--
+-- O que cada coluna significa:
+-- • id: Identificador único
+-- • entity_name: O nome como &quot;Tim Cook&quot; ou &quot;Apple Inc.&quot;
+-- • entity_type: Categoria: PERSON, ORGANIZATION, LOCATION, EVENT, CONCEPT, etc.
+-- • description: Contexto sobre esta entidade dos documentos
+-- • content_vector: Embedding da descrição (para busca semântica)
+-- • source_chunk_ids: Quais chunks mencionam esta entidade (array JSON)
+
+CREATE TABLE IF NOT EXISTS entities (
+    id VARCHAR(255) PRIMARY KEY,
+    workspace VARCHAR(255) DEFAULT &#x27;default&#x27;,
+    entity_name VARCHAR(512) NOT NULL,
+    entity_type VARCHAR(128),
+    description TEXT,
+    content_vector VECTOR(768),
+    source_chunk_ids JSONB DEFAULT &#x27;[]&#x27;::jsonb,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_entities_name ON entities(entity_name);
+CREATE INDEX IF NOT EXISTS idx_entities_type ON entities(entity_type);
+CREATE INDEX IF NOT EXISTS idx_entities_vector ON entities
+USING hnsw (content_vector vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Comando SQL 5: Criar Tabela de Relações</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Criar tabela relations
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que isso faz:
+-- Esta tabela armazena RELACIONAMENTOS entre entidades. Isso é o que faz
+-- do MegaRAG um sistema de &quot;grafo de conhecimento&quot;.
+--
+-- Exemplos de relacionamentos:
+-- • &quot;Tim Cook&quot; --[CEO_DE]--&gt; &quot;Apple Inc.&quot;
+-- • &quot;iPhone 15&quot; --[FABRICADO_POR]--&gt; &quot;Apple Inc.&quot;
+-- • &quot;WWDC 2024&quot; --[SEDIADO_POR]--&gt; &quot;Apple Inc.&quot;
+--
+-- Por que relacionamentos?
+-- Eles permitem queries complexas que seguem conexões:
+-- P: &quot;Quem lidera empresas que fazem smartphones?&quot;
+-- → Encontrar entidades &quot;smartphone&quot;
+-- → Encontrar relacionamentos onde smartphones são alvos
+-- → Encontrar entidades fonte com relacionamentos &quot;CEO&quot; ou &quot;lidera&quot;
+-- → Retornar essas pessoas
+--
+-- O que cada coluna significa:
+-- • source_entity_id: A entidade onde o relacionamento começa (&quot;Tim Cook&quot;)
+-- • target_entity_id: A entidade para onde o relacionamento aponta (&quot;Apple Inc.&quot;)
+-- • relation_type: O tipo de relacionamento (&quot;CEO_DE&quot;)
+-- • description: Mais contexto sobre este relacionamento
+-- • content_vector: Embedding para busca semântica em relacionamentos
+
+CREATE TABLE IF NOT EXISTS relations (
+    id VARCHAR(255) PRIMARY KEY,
+    workspace VARCHAR(255) DEFAULT &#x27;default&#x27;,
+    source_entity_id VARCHAR(512),
+    target_entity_id VARCHAR(512),
+    relation_type VARCHAR(256),
+    description TEXT,
+    content_vector VECTOR(768),
+    source_chunk_ids JSONB DEFAULT &#x27;[]&#x27;::jsonb,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_relations_source ON relations(source_entity_id);
+CREATE INDEX IF NOT EXISTS idx_relations_target ON relations(target_entity_id);
+CREATE INDEX IF NOT EXISTS idx_relations_type ON relations(relation_type);
+CREATE INDEX IF NOT EXISTS idx_relations_vector ON relations
+USING hnsw (content_vector vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Comando SQL 6: Criar Tabelas de Chat</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Criar tabelas de sessão de chat e mensagens
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que isso faz:
+-- Estas tabelas armazenam seu histórico de conversas para que você possa ter
+-- chats de múltiplos turnos e voltar a conversas anteriores.
+--
+-- chat_sessions: Uma linha por thread de conversa
+-- chat_messages: Uma linha por mensagem (tanto perguntas do usuário quanto respostas da IA)
+
+CREATE TABLE IF NOT EXISTS chat_sessions (
+    id VARCHAR(255) PRIMARY KEY,
+    workspace VARCHAR(255) DEFAULT &#x27;default&#x27;,
+    title VARCHAR(512) DEFAULT &#x27;Novo Chat&#x27;,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+    id VARCHAR(255) PRIMARY KEY,
+    session_id VARCHAR(255) REFERENCES chat_sessions(id) ON DELETE CASCADE,
+    role VARCHAR(50) NOT NULL,  -- &#x27;user&#x27; ou &#x27;assistant&#x27;
+    content TEXT NOT NULL,
+    sources JSONB DEFAULT &#x27;[]&#x27;::jsonb,  -- Referências de fonte para respostas da IA
+    metadata JSONB DEFAULT &#x27;{}&#x27;::jsonb,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_chat_sessions_updated ON chat_sessions(updated_at);
+CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON chat_messages(session_id);
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Comando SQL 7: Criar Tabela de Cache LLM</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Criar tabela de cache LLM
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que isso faz:
+-- Faz cache de respostas da IA para evitar chamar a API repetidamente para a mesma pergunta.
+-- Se você perguntar &quot;Qual foi a receita do Q3?&quot; duas vezes, retornamos a resposta em cache
+-- instantaneamente em vez de pagar por outra chamada de API.
+--
+-- Entradas de cache expiram após 24 horas por padrão (configurável).
+
+CREATE TABLE IF NOT EXISTS llm_cache (
+    id VARCHAR(255) PRIMARY KEY,
+    prompt_hash VARCHAR(64) NOT NULL,  -- Hash do prompt completo
+    response TEXT NOT NULL,            -- A resposta da IA em cache
+    model VARCHAR(128),                -- Qual modelo gerou isso
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    expires_at TIMESTAMP WITH TIME ZONE
+);
+
+CREATE INDEX IF NOT EXISTS idx_llm_cache_hash ON llm_cache(prompt_hash);
+CREATE INDEX IF NOT EXISTS idx_llm_cache_expires ON llm_cache(expires_at);
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Comando SQL 8: Criar Funções de Busca</h3>
+<pre>
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Criar funções de busca
+-- ═══════════════════════════════════════════════════════════════════════════════
+--
+-- O que fazem:
+-- Estas são funções reutilizáveis que executam busca por similaridade. Em vez de
+-- escrever queries SQL complexas no nosso código, chamamos estas funções.
+--
+-- Como funcionam:
+-- 1. Recebem um query_embedding (sua pergunta convertida em 768 números)
+-- 2. Encontram linhas onde o embedding é similar (acima de match_threshold)
+-- 3. Retornam as mais similares (até match_count)
+--
+-- O operador &lt;=&gt; calcula distância de cosseno:
+-- • 0 = vetores idênticos
+-- • 2 = vetores opostos
+-- Convertemos para similaridade fazendo: 1 - distância
+-- Então similaridade de 0.9 significa 90% similar
+
+-- Buscar chunks por similaridade semântica
+CREATE OR REPLACE FUNCTION search_chunks(
+    query_embedding VECTOR(768),
+    match_threshold FLOAT DEFAULT 0.3,
+    match_count INT DEFAULT 10
+) RETURNS TABLE (
+    id VARCHAR,
+    document_id VARCHAR,
+    content TEXT,
+    chunk_type VARCHAR,
+    similarity FLOAT
+) LANGUAGE plpgsql AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        c.id,
+        c.document_id,
+        c.content,
+        c.chunk_type,
+        (1 - (c.content_vector &lt;=&gt; query_embedding))::FLOAT AS similarity
+    FROM chunks c
+    WHERE c.content_vector IS NOT NULL
+      AND 1 - (c.content_vector &lt;=&gt; query_embedding) &gt; match_threshold
+    ORDER BY c.content_vector &lt;=&gt; query_embedding
+    LIMIT match_count;
+END;
+$$;
+
+-- Buscar entidades por similaridade semântica
+CREATE OR REPLACE FUNCTION search_entities(
+    query_embedding VECTOR(768),
+    match_threshold FLOAT DEFAULT 0.3,
+    match_count INT DEFAULT 20
+) RETURNS TABLE (
+    id VARCHAR,
+    entity_name VARCHAR,
+    entity_type VARCHAR,
+    description TEXT,
+    similarity FLOAT
+) LANGUAGE plpgsql AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        e.id,
+        e.entity_name,
+        e.entity_type,
+        e.description,
+        (1 - (e.content_vector &lt;=&gt; query_embedding))::FLOAT AS similarity
+    FROM entities e
+    WHERE e.content_vector IS NOT NULL
+      AND 1 - (e.content_vector &lt;=&gt; query_embedding) &gt; match_threshold
+    ORDER BY e.content_vector &lt;=&gt; query_embedding
+    LIMIT match_count;
+END;
+$$;
+
+-- Buscar relações por similaridade semântica
+CREATE OR REPLACE FUNCTION search_relations(
+    query_embedding VECTOR(768),
+    match_threshold FLOAT DEFAULT 0.3,
+    match_count INT DEFAULT 20
+) RETURNS TABLE (
+    id VARCHAR,
+    source_entity_id VARCHAR,
+    target_entity_id VARCHAR,
+    relation_type VARCHAR,
+    description TEXT,
+    similarity FLOAT
+) LANGUAGE plpgsql AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        r.id,
+        r.source_entity_id,
+        r.target_entity_id,
+        r.relation_type,
+        r.description,
+        (1 - (r.content_vector &lt;=&gt; query_embedding))::FLOAT AS similarity
+    FROM relations r
+    WHERE r.content_vector IS NOT NULL
+      AND 1 - (r.content_vector &lt;=&gt; query_embedding) &gt; match_threshold
+    ORDER BY r.content_vector &lt;=&gt; query_embedding
+    LIMIT match_count;
+END;
+$$;
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+Success. No rows returned
+</pre>
+<p>---</p>
+<h3>Passo 3.3: Verificar se as Tabelas Foram Criadas</h3>
+<p>Vamos garantir que tudo funcionou. Execute este SQL:</p>
+<pre>
+-- Listar todas as tabelas que acabamos de criar
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = &#x27;public&#x27;
+ORDER BY table_name;
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+table_name
+-----------
+chat_messages
+chat_sessions
+chunks
+documents
+entities
+llm_cache
+relations
+</pre>
+<p>Se alguma estiver faltando, volte e execute aquele comando SQL novamente.</p>
+<p>---</p>
+<h3>Passo 3.4: Criar o Bucket de Armazenamento</h3>
+<p>O banco armazena texto e metadados. Mas os arquivos reais (PDFs, vídeos, etc.) precisam ir para outro lugar. Supabase Storage é esse lugar.</p>
+<p>1. No Dashboard do Supabase, clique <strong>Storage</strong> na barra lateral esquerda</p>
+<p>2. Clique o botão <strong>"New bucket"</strong></p>
+<p>3. Preencha o formulário:</p>
+<ul>
+<li><strong>Name</strong>: <code>documents</code> (exatamente assim, minúsculo)</li>
+<li><strong>Public bucket</strong>: Deixe <strong>OFF</strong> (queremos privado)</li>
+<li><strong>Allowed MIME types</strong>: Deixe vazio (permitir todos os tipos)</li>
+<li><strong>File size limit</strong>: <code>104857600</code> (isso é 100MB em bytes)</li>
+</ul>
+<p>4. Clique <strong>"Create bucket"</strong></p>
+<p><strong>O que você deve ver:</strong></p>
+<p>Um novo bucket chamado "documents" na sua lista de armazenamento.</p>
+<p>---</p>
+<h2>Passo 4: Configurar Variáveis de Ambiente</h2>
+<p>Agora precisamos dizer ao MegaRAG como conectar ao Supabase e Gemini.</p>
+<h3>Passo 4.1: Criar o Arquivo de Ambiente</h3>
+<p>Volte para seu terminal (certifique-se de estar na pasta megarag):</p>
+<pre>
+# Criar .env.local copiando o exemplo
+cp .env.example .env.local
+</pre>
+<p><strong>O que isso faz:</strong></p>
+<p>Cria um novo arquivo chamado <code>.env.local</code> que é uma cópia de <code>.env.example</code>. A parte <code>.local</code> diz ao Git para ignorar este arquivo (para você não commitar acidentalmente seus segredos).</p>
+<h3>Passo 4.2: Editar o Arquivo de Ambiente</h3>
+<p>Abra <code>.env.local</code> em um editor de texto:</p>
+<p><strong>Usando VS Code (recomendado):</strong></p>
+<pre>
+code .env.local
+</pre>
+<p><strong>Usando nano (editor de terminal):</strong></p>
+<pre>
+nano .env.local
+</pre>
+<p><strong>No Windows, você pode:</strong></p>
+<pre>
+notepad .env.local
+</pre>
+<h3>Passo 4.3: Preencher Seus Valores</h3>
+<p>Substitua os valores placeholder pelas suas credenciais reais:</p>
+<pre>
+# ═══════════════════════════════════════════════════════════════════════════════
+# CONFIGURAÇÃO SUPABASE
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Obtenha estes de: Dashboard Supabase → Settings → API
+#
+# Sua URL do projeto parece: https://abcdefghijkl.supabase.co
+# A parte &quot;abcdefghijkl&quot; é o ID único do seu projeto
+NEXT_PUBLIC_SUPABASE_URL=https://seu-project-id.supabase.co
+
+# A chave &quot;anon&quot; é segura para expor no código do navegador
+# Ela tem permissões limitadas baseadas em regras de Row Level Security
+# Encontre em &quot;Project API keys&quot; → &quot;anon public&quot;
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anon-aqui
+
+# A chave &quot;service role&quot; é SECRETA - nunca exponha publicamente!
+# Ela ignora todas as regras de segurança - use apenas no servidor
+# Encontre em &quot;Project API keys&quot; → &quot;service_role&quot; (clique &quot;Reveal&quot;)
+SUPABASE_SERVICE_ROLE_KEY=sua-chave-service-role-aqui
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CONFIGURAÇÃO GOOGLE AI
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Obtenha de: aistudio.google.com/apikey
+# Começa com &quot;AIza&quot; e tem cerca de 40 caracteres
+GOOGLE_AI_API_KEY=AIzaSySuaChaveApiAqui
+</pre>
+<h3>Passo 4.4: Verificar Seu Arquivo de Ambiente</h3>
+<p>Vamos garantir que os valores estão definidos. Execute:</p>
+<pre>
+# Isso deve imprimir sua URL do Supabase (não um placeholder)
+grep &quot;NEXT_PUBLIC_SUPABASE_URL&quot; .env.local
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+NEXT_PUBLIC_SUPABASE_URL=https://abcd1234.supabase.co
+</pre>
+<p>(Com seu ID de projeto real, não "abcd1234")</p>
+<p><strong>Erros comuns:</strong></p>
+<ul>
+<li>Não inclua aspas ao redor dos valores</li>
+<li>Não adicione espaços ao redor do sinal <code>=</code></li>
+<li>Certifique-se de não haver espaços no final</li>
+<li>A URL deve começar com <code>https://</code></li>
+</ul>
+<p>---</p>
+<h2>Passo 5: Iniciar a Aplicação</h2>
+<h3>Passo 5.1: Executar o Servidor de Desenvolvimento</h3>
+<pre>
+npm run dev
+</pre>
+<p><strong>O que você deve ver:</strong></p>
+<pre>
+   ▲ Next.js 14.2.x
+   - Local:        http://localhost:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 2.3s
+</pre>
+<p><strong>Se você ver erros:</strong></p>
+<ul>
+<li><code>Port 3000 is in use</code>: Outro app está usando a porta 3000. Feche-o ou rode o MegaRAG em porta diferente: <code>npm run dev -- -p 3001</code></li>
+<li><code>Missing environment variables</code>: Verifique seu arquivo <code>.env.local</code></li>
+<li><code>Module not found</code>: Execute <code>npm install</code> novamente</li>
+</ul>
+<h3>Passo 5.2: Abrir a Aplicação</h3>
+<p>1. Abra seu navegador web (Chrome, Firefox, Safari, Edge)</p>
+<p>2. Vá para: <strong>http://localhost:3000</strong></p>
+<p><strong>O que você deve ver:</strong></p>
+<p>A página inicial do MegaRAG com um botão "Get Started".</p>
+<p>3. Clique <strong>"Get Started"</strong> ou vá para <strong>http://localhost:3000/dashboard</strong></p>
+<p><strong>O que você deve ver:</strong></p>
+<p>O Dashboard com:</p>
+<ul>
+<li>Uma área de upload à direita</li>
+<li>Uma lista de documentos vazia à esquerda</li>
+<li>Um link "Chat" na barra lateral</li>
+</ul>
+<h3>Passo 5.3: Verificar se Tudo Funciona</h3>
+<p>Vamos testar o fluxo completo:</p>
+<p>1. <strong>Faça upload de um arquivo de teste:</strong></p>
+<ul>
+<li>Baixe qualquer PDF simples ou crie um arquivo de texto</li>
+<li>Arraste e solte na área de upload</li>
+<li>Você deve vê-lo aparecer na lista de documentos com status "Processing"</li>
+</ul>
+<p>2. <strong>Espere o processamento:</strong></p>
+<ul>
+<li>O status deve mudar para "Ready" (✓) após 10-60 segundos</li>
+<li>Se disser "Failed", verifique os logs do Supabase por erros</li>
+</ul>
+<p>3. <strong>Teste o chat:</strong></p>
+<ul>
+<li>Clique <strong>"Chat"</strong> na barra lateral</li>
+<li>Digite uma pergunta sobre seu documento</li>
+<li>Você deve receber uma resposta com citações de fonte</li>
+</ul>
+<p><strong>Parabéns! O MegaRAG está rodando!</strong> 🎉</p>
+<p>---</p>
+<h1>📱 Usando a Aplicação</h1>
+<h2>O Dashboard (`/dashboard`)</h2>
+<p>Esta é sua base para gerenciar documentos.</p>
+<h3>Fazendo Upload de Arquivos</h3>
+<p><strong>Método 1: Arrastar e Soltar</strong></p>
+<p>1. Encontre um arquivo no seu computador</p>
+<p>2. Arraste-o para a área de upload</p>
+<p>3. Solte para fazer upload</p>
+<p><strong>Método 2: Clicar para Navegar</strong></p>
+<p>1. Clique na área de upload</p>
+<p>2. Selecione um arquivo no diálogo</p>
+<p>3. Clique "Abrir" para fazer upload</p>
+<p><strong>Método 3: Upload em Massa</strong></p>
+<p>1. Selecione múltiplos arquivos (Ctrl/Cmd + clique)</p>
+<p>2. Arraste todos de uma vez</p>
+<p>3. Eles serão processados em paralelo</p>
+<h3>Entendendo Status de Documento</h3>
+<table>
+<tr><th>Status</th><th>Ícone</th><th>Significado</th></tr>
+<tr><th>**Pending**</th><th>⏳</th><th>Arquivo enviado, aguardando processamento</th></tr>
+<tr><th>**Processing**</th><th>🔄</th><th>IA está lendo e dividindo o documento</th></tr>
+<tr><th>**Ready**</th><th>✓</th><th>Documento processado e pesquisável</th></tr>
+<tr><th>**Failed**</th><th>⚠️</th><th>Algo deu errado (passe o mouse para detalhes)</th></tr>
+</table>
+<h3>Gerenciando Documentos</h3>
+<p><strong>Deletar um documento:</strong></p>
+<ul>
+<li>Passe o mouse sobre um documento</li>
+<li>Clique no ícone de lixeira (🗑️)</li>
+<li>Você tem 5 segundos para clicar "Desfazer"</li>
+</ul>
+<p><strong>Filtrar por status:</strong></p>
+<ul>
+<li>Use o dropdown para mostrar apenas documentos Ready, Processing ou Failed</li>
+</ul>
+<p><strong>Buscar por nome:</strong></p>
+<ul>
+<li>Pressione <code>Cmd/Ctrl + K</code> ou clique na barra de busca</li>
+<li>Digite para filtrar documentos por nome</li>
+</ul>
+<p>---</p>
+<h2>A Interface de Chat (`/dashboard/chat`)</h2>
+<p>Aqui é onde você faz perguntas sobre seus documentos.</p>
+<h3>Uso Básico</h3>
+<p>1. Digite sua pergunta na caixa de entrada</p>
+<p>2. Pressione Enter ou clique Enviar</p>
+<p>3. Espere a IA responder</p>
+<p>4. As fontes aparecerão abaixo da resposta</p>
+<h3>Modos de Query</h3>
+<p>Clique no seletor de modo para escolher como o MegaRAG busca:</p>
+<table>
+<tr><th>Modo</th><th>O Que Faz</th><th>Melhor Para</th></tr>
+<tr><th>**Mix** (padrão)</th><th>Usa todos os métodos de busca</th><th>Perguntas gerais</th></tr>
+<tr><th>**Naive**</th><th>Só busca chunks de texto</th><th>Perguntas de palavras-chave simples</th></tr>
+<tr><th>**Local**</th><th>Busca entidades primeiro</th><th>&quot;Quem é X?&quot; &quot;O que é Y?&quot;</th></tr>
+<tr><th>**Global**</th><th>Segue relacionamentos</th><th>&quot;Como X se relaciona com Y?&quot;</th></tr>
+<tr><th>**Hybrid**</th><th>Combina Local + Global</th><th>Perguntas complexas</th></tr>
+</table>
+<h3>Sessões de Chat</h3>
+<p><strong>Iniciar novo chat:</strong></p>
+<ul>
+<li>Clique "New Chat" na barra lateral</li>
+</ul>
+<p><strong>Renomear um chat:</strong></p>
+<ul>
+<li>Passe o mouse sobre um chat na barra lateral</li>
+<li>Clique no ícone de lápis (✏️)</li>
+<li>Digite um novo nome</li>
+<li>Pressione Enter</li>
+</ul>
+<p><strong>Deletar um chat:</strong></p>
+<ul>
+<li>Passe o mouse sobre um chat</li>
+<li>Clique no ícone de lixeira (🗑️)</li>
+</ul>
+<p><strong>Alternar entre chats:</strong></p>
+<ul>
+<li>Clique em qualquer chat na barra lateral</li>
+<li>Seu histórico de conversa é preservado</li>
+</ul>
+<p>---</p>
+<h2>O Explorador de Dados (`/dashboard/explorer`)</h2>
+<p>Mostra o que o MegaRAG "sabe" dos seus documentos.</p>
+<h3>Abas</h3>
+<p><strong>Chunks:</strong></p>
+<ul>
+<li>Mostra todos os pedaços de texto dos seus documentos</li>
+<li>Clique para expandir e ver o conteúdo completo</li>
+<li>Mostra de qual documento cada chunk veio</li>
+</ul>
+<p><strong>Entities:</strong></p>
+<ul>
+<li>Mostra todas as entidades extraídas (pessoas, empresas, etc.)</li>
+<li>Mostra o tipo e descrição</li>
+<li>Mostra quais documentos mencionam esta entidade</li>
+</ul>
+<p><strong>Relations:</strong></p>
+<ul>
+<li>Mostra relacionamentos entre entidades</li>
+<li>Formato: Origem → [Tipo de Relação] → Destino</li>
+<li>Exemplo: "Tim Cook" → [CEO_DE] → "Apple Inc."</li>
+</ul>
+<p>---</p>
+<h1>🚨 Guia de Solução de Problemas</h1>
+<h2>Problemas Comuns e Soluções</h2>
+<h3>Erros &quot;Cannot find module&quot; ao executar `npm run dev`</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>Alguns pacotes não instalaram corretamente.</p>
+<p><strong>Solução:</strong></p>
+<pre>
+# Deletar node_modules e reinstalar
+rm -rf node_modules
+rm package-lock.json
+npm install
+</pre>
+<p>---</p>
+<h3>Erros &quot;Invalid API key&quot; do Gemini</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>Sua chave API do Google AI está errada, expirada ou não definida.</p>
+<p><strong>Solução:</strong></p>
+<p>1. Vá para <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></p>
+<p>2. Verifique se sua chave ainda é válida (não deletada)</p>
+<p>3. Se necessário, crie uma nova chave</p>
+<p>4. Atualize <code>GOOGLE_AI_API_KEY</code> em <code>.env.local</code></p>
+<p>5. <strong>Reinicie o servidor dev</strong>: Pare com <code>Ctrl+C</code>, depois execute <code>npm run dev</code> novamente</p>
+<p>---</p>
+<h3>Erros &quot;relation &#x27;documents&#x27; does not exist&quot; ou &quot;table does not exist&quot;</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>As tabelas do banco não foram criadas.</p>
+<p><strong>Solução:</strong></p>
+<p>1. Vá para o Editor SQL do Supabase</p>
+<p>2. Execute todos os comandos SQL do Passo 3 novamente</p>
+<p>3. Certifique-se de que cada um mostra "Success"</p>
+<p>---</p>
+<h3>Arquivos travados em &quot;Processing&quot; para sempre</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>O processamento começou mas não completou. Pode ser:</p>
+<ul>
+<li>Problemas de chave API</li>
+<li>Arquivo muito grande</li>
+<li>Processamento travou</li>
+</ul>
+<p><strong>Solução:</strong></p>
+<p>1. Verifique o console do navegador (F12 → Console) por erros</p>
+<p>2. Verifique logs do Supabase (Dashboard → Logs)</p>
+<p>3. Verifique se seu <code>.env.local</code> tem valores corretos</p>
+<p>4. Para arquivos grandes (vídeos), certifique-se de que estão abaixo de 1GB</p>
+<p>5. Tente deletar o documento e reenviar</p>
+<p>---</p>
+<h3>Erros &quot;CORS&quot; no console do navegador</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>Erro de Cross-Origin Resource Sharing. O navegador está bloqueando requisições.</p>
+<p><strong>Solução:</strong></p>
+<p>1. Certifique-se de que <code>NEXT_PUBLIC_SUPABASE_URL</code> corresponde exatamente à URL do seu projeto</p>
+<p>2. Inclua <code>https://</code> no início</p>
+<p>3. Não inclua barra no final</p>
+<p>---</p>
+<h3>Buscas não retornam resultados</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>Ou:</p>
+<ul>
+<li>Nenhum documento está processado</li>
+<li>Embeddings não foram gerados</li>
+<li>A query não corresponde a nenhum conteúdo</li>
+</ul>
+<p><strong>Solução:</strong></p>
+<p>1. No Supabase, vá para Table Editor → chunks</p>
+<p>2. Verifique se há linhas com <code>content_vector</code> não nulo</p>
+<p>3. Se vetores são nulos, reprocesse os documentos</p>
+<p>4. Certifique-se de que sua <code>GOOGLE_AI_API_KEY</code> é válida</p>
+<p>---</p>
+<h3>&quot;429 Too Many Requests&quot; do Gemini</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>Você atingiu o limite de taxa (15 requisições/minuto no tier grátis).</p>
+<p><strong>Solução:</strong></p>
+<ul>
+<li>Espere 1 minuto e tente novamente</li>
+<li>Processe menos documentos de uma vez</li>
+<li>Faça upgrade para tier pago se precisar mais capacidade</li>
+</ul>
+<p>---</p>
+<h3>Modo escuro não funciona</h3>
+<p><strong>O que isso significa:</strong></p>
+<p>O tema não está sendo aplicado corretamente.</p>
+<p><strong>Solução:</strong></p>
+<p>1. Limpe o cache do navegador</p>
+<p>2. Verifique se <code>ThemeProvider</code> envolve seu app em <code>layout.tsx</code></p>
+<p>3. Tente clicar no alternador de tema múltiplas vezes</p>
+<p>---</p>
+<h2>Obtendo Ajuda</h2>
+<p>Se nenhuma dessas soluções funcionar:</p>
+<p>1. <strong>Verifique o console por erros:</strong></p>
+<ul>
+<li>Navegador: Pressione F12, clique "Console"</li>
+<li>Servidor: Olhe no terminal onde <code>npm run dev</code> está rodando</li>
+</ul>
+<p>2. <strong>Verifique logs do Supabase:</strong></p>
+<ul>
+<li>Dashboard → Logs → Postgres Logs</li>
+</ul>
+<p>3. <strong>Abra uma issue no GitHub:</strong></p>
+<ul>
+<li>Vá para <a href="https://github.com/linnoff88-dev/arckhe-MegaRAG/issues">github.com/linnoff88-dev/arckhe-MegaRAG/issues</a></li>
+<li>Inclua: mensagem de erro, passos para reproduzir, seu ambiente</li>
+</ul>
+<p>---</p>
+<h1>🚀 Deploy em Produção</h1>
+<h2>Opção 1: Vercel (Recomendado)</h2>
+<p>Vercel é a empresa que faz o Next.js, então o deploy é perfeito.</p>
+<h3>Passo a Passo:</h3>
+<p>1. <strong>Envie seu código para o GitHub</strong></p>
+<pre>
+   git init
+   git add .
+   git commit -m &quot;Commit inicial&quot;
+   git remote add origin https://github.com/seuusuario/seu-repo.git
+   git push -u origin main
+</pre>
+<p>2. <strong>Crie conta na Vercel</strong></p>
+<ul>
+<li>Vá para <a href="https://vercel.com">vercel.com</a></li>
+<li>Clique "Sign Up" → "Continue with GitHub"</li>
+</ul>
+<p>3. <strong>Importe seu projeto</strong></p>
+<ul>
+<li>Clique "New Project"</li>
+<li>Selecione seu repositório</li>
+<li>Clique "Import"</li>
+</ul>
+<p>4. <strong>Configure variáveis de ambiente</strong></p>
+<ul>
+<li>Clique "Environment Variables"</li>
+<li>Adicione cada variável do seu <code>.env.local</code>:</li>
+<li><code>NEXT_PUBLIC_SUPABASE_URL</code></li>
+<li><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code></li>
+<li><code>SUPABASE_SERVICE_ROLE_KEY</code></li>
+<li><code>GOOGLE_AI_API_KEY</code></li>
+</ul>
+<p>5. <strong>Deploy</strong></p>
+<ul>
+<li>Clique "Deploy"</li>
+<li>Espere 1-2 minutos</li>
+<li>Você receberá uma URL como <code>https://seu-projeto.vercel.app</code></li>
+</ul>
+<h3>Deploy com Um Clique</h3>
+<p>Ou use este botão:</p>
+<p><a href="https://vercel.com/button">![Deploy with Vercel</a>](https://vercel.com/new/clone?repository-url=https://github.com/linnoff88-dev/arckhe-MegaRAG)</p>
+<p>---</p>
+<h2>Opção 2: Outras Plataformas</h2>
+<p>MegaRAG funciona em qualquer plataforma que suporta Node.js:</p>
+<h3>Railway</h3>
+<p>1. Vá para <a href="https://railway.app">railway.app</a></p>
+<p>2. "New Project" → "Deploy from GitHub"</p>
+<p>3. Adicione variáveis de ambiente</p>
+<p>4. Deploy</p>
+<h3>Render</h3>
+<p>1. Vá para <a href="https://render.com">render.com</a></p>
+<p>2. "New" → "Web Service"</p>
+<p>3. Conecte repo do GitHub</p>
+<p>4. Adicione variáveis de ambiente</p>
+<p>5. Deploy</p>
+<h3>Self-hosted</h3>
+<pre>
+# Build para produção
+npm run build
+
+# Iniciar servidor de produção
+npm start
+
+# Roda na porta 3000 por padrão
+# Use um proxy reverso (nginx) para HTTPS
+</pre>
+<p>---</p>
+<h2>Checklist de Produção</h2>
+<p>Antes de ir ao ar:</p>
+<ul>
+<li>[ ] Todas as variáveis de ambiente definidas em produção</li>
+<li>[ ] <code>SUPABASE_SERVICE_ROLE_KEY</code> mantida secreta (não em logs)</li>
+<li>[ ] Backup do banco configurado (Supabase faz isso automaticamente)</li>
+<li>[ ] Domínio configurado com HTTPS</li>
+<li>[ ] Testado com documentos reais</li>
+</ul>
+<p>---</p>
+<h1>📚 Recursos Adicionais</h1>
+<h2>Documentação Relacionada</h2>
+<ul>
+<li><strong><a href="ARCHITECTURE.md">ARCHITECTURE.md</a></strong> - Arquitetura do sistema com diagramas</li>
+<li><strong><a href="API_DOCUMENTATION.md">API_DOCUMENTATION.md</a></strong> - Documentação completa da API</li>
+</ul>
+<h2>Recursos Externos</h2>
+<h3>Conceitos de RAG</h3>
+<ul>
+<li><a href="https://www.pinecone.io/learn/retrieval-augmented-generation/">O que é RAG?</a> - Explicação excelente da Pinecone</li>
+<li><a href="https://www.youtube.com/watch?v=5MaWmXwxFNQ">Embeddings Explicados</a> - Explicação visual no YouTube</li>
+</ul>
+<h3>Tecnologias Usadas</h3>
+<ul>
+<li><a href="https://nextjs.org/docs">Documentação Next.js</a> - O framework React</li>
+<li><a href="https://supabase.com/docs">Documentação Supabase</a> - Banco de dados e armazenamento</li>
+<li><a href="https://github.com/pgvector/pgvector">Guia pgvector</a> - Extensão de busca vetorial</li>
+<li><a href="https://ai.google.dev/docs">Documentação Google AI</a> - Modelos Gemini AI</li>
+</ul>
+<h3>TypeScript &amp; React</h3>
+<ul>
+<li><a href="https://www.typescriptlang.org/docs/">Manual TypeScript</a> - Aprenda TypeScript</li>
+<li><a href="https://react.dev">Documentação React</a> - Aprenda React</li>
+</ul>
+<p>---</p>
+<h2>Contribuindo</h2>
+<p>Encontrou um bug? Quer adicionar uma funcionalidade?</p>
+<p>1. Faça fork do repositório</p>
+<p>2. Crie uma branch: <code>git checkout -b minha-funcionalidade</code></p>
+<p>3. Faça suas alterações</p>
+<p>4. Teste localmente</p>
+<p>5. Envie um Pull Request</p>
+<p>---</p>
+<h2>Licença</h2>
+<p>Licença MIT - Use este código como quiser!</p>
+<p>---</p>
+<p><div align="center"></p>
+<p><strong>Precisa de Ajuda?</strong> Abra uma issue no <a href="https://github.com/linnoff88-dev/arckhe-MegaRAG/issues">GitHub</a></p>
+<p>Feito com ❤️ por <a href="https://github.com/linnoff88-dev">ARCKHÉ AIT</a></p>
+<p></div></p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-MegaRAG">arckhe-MegaRAG</a></div>
+</body>
+</html>
