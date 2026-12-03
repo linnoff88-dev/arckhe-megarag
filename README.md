@@ -1,4 +1,4 @@
-[![arckhe-MegaRAG — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-MegaRAG/)
+[![arckhe-megarag — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-megarag/)
 
 <div align="center">
 
@@ -844,7 +844,7 @@ Isso imprime seu diretório atual. Você deve ver algo como:
 "Clonar" significa baixar uma cópia do código do GitHub.
 
 ```bash
-git clone https://github.com/linnoff88-dev/arckhe-MegaRAG.git
+git clone https://github.com/linnoff88-dev/arckhe-megarag.git
 ```
 
 **O que você deve ver:**
@@ -1904,7 +1904,7 @@ Se nenhuma dessas soluções funcionar:
    - Dashboard → Logs → Postgres Logs
 
 3. **Abra uma issue no GitHub:**
-   - Vá para [github.com/linnoff88-dev/arckhe-MegaRAG/issues](https://github.com/linnoff88-dev/arckhe-MegaRAG/issues)
+   - Vá para [github.com/linnoff88-dev/arckhe-megarag/issues](https://github.com/linnoff88-dev/arckhe-megarag/issues)
    - Inclua: mensagem de erro, passos para reproduzir, seu ambiente
 
 ---
@@ -1952,7 +1952,7 @@ Vercel é a empresa que faz o Next.js, então o deploy é perfeito.
 
 Ou use este botão:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/linnoff88-dev/arckhe-MegaRAG)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/linnoff88-dev/arckhe-megarag)
 
 ---
 
@@ -2044,7 +2044,7 @@ Licença MIT - Use este código como quiser!
 
 <div align="center">
 
-**Precisa de Ajuda?** Abra uma issue no [GitHub](https://github.com/linnoff88-dev/arckhe-MegaRAG/issues)
+**Precisa de Ajuda?** Abra uma issue no [GitHub](https://github.com/linnoff88-dev/arckhe-megarag/issues)
 
 Feito com ❤️ por [ARCKHÉ AIT](https://github.com/linnoff88-dev)
 
