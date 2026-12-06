@@ -1,4 +1,4 @@
-[![arckhe-megarag — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-megarag/)
+[![arckhe-megarag — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-megarag/guia/)
 
 <div align="center">
 
